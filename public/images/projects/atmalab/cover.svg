@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071310"/>
+      <stop offset="55%" stop-color="#0d261e"/>
+      <stop offset="100%" stop-color="#091114"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <!-- Bento UI Cards Mockup -->
+  <rect x="640" y="96" width="480" height="240" rx="22" fill="rgba(255,255,255,0.045)" stroke="rgba(16,185,129,0.28)" stroke-width="1.5"/>
+  <text x="676" y="142" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">K3 COMPLIANCE · LIVE STATUS</text>
+  <text x="676" y="198" fill="#f5f5f0" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800">Thermal &amp; Cold-Chain</text>
+  <rect x="676" y="232" width="126" height="34" rx="17" fill="rgba(16,185,129,0.18)" stroke="rgba(52,211,153,0.4)"/>
+  <text x="700" y="254" fill="#34d399" font-family="monospace" font-size="14" font-weight="700">K3 VERIFIED</text>
+  <rect x="816" y="232" width="144" height="34" rx="17" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="840" y="254" fill="#d1fae5" font-family="monospace" font-size="14">NEXT.JS 16</text>
+
+  <rect x="640" y="362" width="228" height="288" rx="22" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
+  <text x="670" y="408" fill="rgba(255,255,255,0.5)" font-family="monospace" font-size="12" letter-spacing="1.6">LAB BOOKING</text>
+  <text x="670" y="468" fill="#f5f5f0" font-family="system-ui, sans-serif" font-size="46" font-weight="800">RBAC</text>
+  <text x="670" y="505" fill="rgba(255,255,255,0.65)" font-family="system-ui, sans-serif" font-size="16">Student · Aslab · Admin</text>
+  <rect x="670" y="544" width="168" height="10" rx="5" fill="rgba(52,211,153,0.22)"/>
+  <rect x="670" y="544" width="128" height="10" rx="5" fill="#10b981"/>
+  <rect x="670" y="572" width="168" height="10" rx="5" fill="rgba(255,255,255,0.08)"/>
+  <rect x="670" y="572" width="96" height="10" rx="5" fill="#34d399"/>
+
+  <rect x="892" y="362" width="228" height="288" rx="22" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
+  <text x="922" y="408" fill="rgba(255,255,255,0.5)" font-family="monospace" font-size="12" letter-spacing="1.6">EQUIPMENT</text>
+  <text x="922" y="468" fill="#34d399" font-family="system-ui, sans-serif" font-size="46" font-weight="800">100%</text>
+  <text x="922" y="505" fill="rgba(255,255,255,0.65)" font-family="system-ui, sans-serif" font-size="16">Traceable Borrowing</text>
+  <text x="922" y="560" fill="rgba(255,255,255,0.45)" font-family="monospace" font-size="13">• Autoclave &amp; Oven</text>
+  <text x="922" y="586" fill="rgba(255,255,255,0.45)" font-family="monospace" font-size="13">• Cold Storage</text>
+  <text x="922" y="612" fill="rgba(255,255,255,0.45)" font-family="monospace" font-size="13">• Food Processing</text>
+
+  <!-- Left Editorial Title -->
+  <rect x="82" y="102" width="210" height="34" rx="17" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.35)"/>
+  <text x="104" y="124" fill="#34d399" font-family="monospace" font-size="13" font-weight="700" letter-spacing="1.6">UNIVERSITAS ATMA JAYA</text>
+
+  <text x="82" y="268" fill="#f5f5f0" font-family="system-ui, -apple-system, sans-serif" font-size="92" font-weight="800" letter-spacing="-3">AtmaLab</text>
+  <text x="82" y="330" fill="#a7f3d0" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="600">Integrated Laboratory &amp; K3 System</text>
+  <text x="82" y="388" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="20">Equipment borrowing, thermal &amp; cold-chain lab scheduling,</text>
+  <text x="82" y="418" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="20">and structured K3 safety compliance built with Next.js 16.</text>
+
+  <text x="82" y="644" fill="rgba(255,255,255,0.38)" font-family="monospace" font-size="14" letter-spacing="1.5">NEXT.JS 16 · REACT 19 · TYPESCRIPT · TAILWIND CSS V4</text>
+</svg>

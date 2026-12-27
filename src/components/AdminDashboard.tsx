@@ -49,6 +49,7 @@ function createBlankProject(): ProjectItem {
     coverImage: '/images/projects/bily/cover.svg',
     accentColor: '#d42b1c',
     summary: 'Concise summary of what this project solves and delivers.',
+    links: [],
     stack: ['Next.js', 'TypeScript'],
     metrics: [{ value: '100%', label: 'Key Impact Metric' }],
     background: {
@@ -887,6 +888,100 @@ export function AdminDashboard({
                       }))
                     }
                   />
+                </div>
+              </section>
+
+              {/* Project Links (GitHub, Live Demo, Docs) */}
+              <section className="rounded-2xl bg-[#131317] border border-white/10 p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-bold text-base">
+                    Links &amp; Repositories ({(selectedProject.links ?? []).length})
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateProject((p) => ({
+                        ...p,
+                        links: [
+                          ...(p.links ?? []),
+                          { label: 'GitHub Repository', url: 'https://github.com/Araraga/', type: 'github' },
+                        ],
+                      }))
+                    }
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/[0.08] hover:bg-white/15 text-xs font-semibold cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Tambah Link
+                  </button>
+                </div>
+                <div className="space-y-2.5">
+                  {(selectedProject.links ?? []).length === 0 && (
+                    <p className="text-xs text-white/45">
+                      Belum ada link. Klik &ldquo;Tambah Link&rdquo; untuk menambahkan GitHub repo, Live Demo, atau Dokumentasi.
+                    </p>
+                  )}
+                  {(selectedProject.links ?? []).map((lnk, lIdx) => (
+                    <div
+                      key={lIdx}
+                      className="grid grid-cols-1 sm:grid-cols-12 gap-2 p-3 rounded-xl bg-black/30 border border-white/10 items-center"
+                    >
+                      <select
+                        className={`${inputCls} sm:col-span-2`}
+                        value={lnk.type ?? 'github'}
+                        onChange={(e) =>
+                          updateProject((p) => {
+                            const next = [...(p.links ?? [])];
+                            next[lIdx] = {
+                              ...next[lIdx],
+                              type: e.target.value as NonNullable<ProjectItem['links']>[number]['type'],
+                            };
+                            return { ...p, links: next };
+                          })
+                        }
+                      >
+                        <option value="github" className="bg-[#131317]">GitHub</option>
+                        <option value="live" className="bg-[#131317]">Live</option>
+                        <option value="demo" className="bg-[#131317]">Demo</option>
+                        <option value="docs" className="bg-[#131317]">Docs</option>
+                        <option value="other" className="bg-[#131317]">Other</option>
+                      </select>
+                      <input
+                        className={`${inputCls} sm:col-span-4`}
+                        placeholder="Label (e.g. GitHub Repo)"
+                        value={lnk.label}
+                        onChange={(e) =>
+                          updateProject((p) => {
+                            const next = [...(p.links ?? [])];
+                            next[lIdx] = { ...next[lIdx], label: e.target.value };
+                            return { ...p, links: next };
+                          })
+                        }
+                      />
+                      <input
+                        className={`${inputCls} sm:col-span-5`}
+                        placeholder="https://..."
+                        value={lnk.url}
+                        onChange={(e) =>
+                          updateProject((p) => {
+                            const next = [...(p.links ?? [])];
+                            next[lIdx] = { ...next[lIdx], url: e.target.value };
+                            return { ...p, links: next };
+                          })
+                        }
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateProject((p) => ({
+                            ...p,
+                            links: (p.links ?? []).filter((_, i) => i !== lIdx),
+                          }))
+                        }
+                        className="sm:col-span-1 p-2 rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500/30 flex items-center justify-center cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
                 </div>
               </section>
 

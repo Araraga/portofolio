@@ -1,5 +1,11 @@
 export type ProjectCategory = 'IoT & Hardware' | 'Full-Stack' | 'UI/UX Design';
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+  type?: 'github' | 'live' | 'demo' | 'docs' | 'other';
+}
+
 export interface ProjectItem {
   slug: string;
   title: string;
@@ -16,6 +22,7 @@ export interface ProjectItem {
   coverImage: string;
   accentColor: string;
   summary: string;
+  links?: ProjectLink[];
   stack: string[];
   metrics: { value: string; label: string }[];
   background: {
@@ -59,123 +66,277 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    slug: 'iopakan-ioternak',
-    title: 'ioPakan & IoTernak',
+    slug: 'iopakan',
+    title: 'ioPakan',
     shortTitle: 'ioPakan',
-    subtitle: 'Smart Automated Poultry Feeder & AI-Assisted Farm Ecosystem',
-    year: '2025–2026',
-    role: 'Founder, CTO & Product Designer',
+    subtitle: 'Precision Automated Poultry Feeder & Microclimate IoT Hardware',
+    year: '2026',
+    role: 'Founder, Hardware & CAD Engineer',
     organization: 'IoTernak',
-    period: 'Feb 2025 – Sep 2026',
+    period: 'Jan 2026 – Oct 2026',
     status: 'Deployed',
     category: 'IoT & Hardware',
     featured: true,
     has3DModel: 'iopakan',
-    coverImage: '/images/projects/iopakan/cover.png',
+    coverImage: '/images/projects/iopakan-hw/cover.png',
     accentColor: '#16a34a',
     summary:
-      'An all-in-one agri-tech hardware and software ecosystem pairing the 3D-engineered ioPakan automated feeder (ESP32, NEMA 23, TB6600, FreeRTOS) with a Flutter control app, MQTTS telemetry, and Groq AI coop advisor — commercialized across poultry farms in Banyumas.',
+      'A smart automated poultry feeder that turns NEMA 23 precision dosing, SN04-N closed-loop rotation sensing, and DHT22/MQ-135 microclimate telemetry into zero-waste schedules and healthier flock growth — engineered in Onshape & Plasticity and field-tested across real poultry coops.',
+    links: [
+      {
+        label: 'GitHub — Betternak 3D Web & CMS',
+        url: 'https://github.com/Araraga/Betternak-Web',
+        type: 'github',
+      },
+      {
+        label: 'GitHub — IoTernak Telemetry Backend',
+        url: 'https://github.com/Araraga/ioternak_backend',
+        type: 'github',
+      },
+      {
+        label: 'Live — Betternak 3D Showcase',
+        url: 'http://149.41.211.110/betternak/',
+        type: 'live',
+      },
+    ],
     stack: [
-      'ESP32',
-      'FreeRTOS',
+      'ESP32 Dual-Core',
+      'FreeRTOS v2.3',
       'NEMA 23 + TB6600',
-      'Flutter (BLoC)',
-      'Node.js / Express',
-      'PostgreSQL',
-      'HiveMQ MQTTS',
-      'Groq AI SDK',
+      'SN04-N Inductive',
+      'DHT22 & MQ-135',
+      'Custom PCB (24V)',
+      'Onshape & Plasticity',
+      'HiveMQ MQTTS + OTA',
     ],
     metrics: [
-      { value: 'IDR 30M+', label: 'Competitive Grants & Venture Funding' },
-      { value: '7 Units', label: 'Commercialized & Sold in Banyumas' },
-      { value: '3 Iter.', label: 'Field-Tested FreeRTOS Firmware Revisions' },
-      { value: 'Top 30', label: 'Pertamuda Energy & Sustainability' },
+      { value: '8 Liter', label: 'High-Capacity Dry Feed Hopper (8 kg Load)' },
+      { value: '1.5W / 25W', label: 'Ultra-Low Idle vs. Active Motor Draw' },
+      { value: '360°', label: 'Even Radial Feed Distribution & Zero Spillage' },
+      { value: '18 cm', label: 'Adjustable Modular Height for Growth Stages' },
     ],
     background: {
-      headline: 'Manual feeding wastes feed, breaks schedules, and blinds smallholders to coop health.',
+      headline: 'Industrial feeders cost Rp27M+, while cheap gravity feeders waste feed and foul the coop.',
       narrative:
-        'Small-to-medium poultry farmers in Banyumas rely on manual bucket feeding multiple times a day. Inconsistent portions lead to poor Feed Conversion Ratio (FCR), uneven flock growth, and ammonia buildup that goes unnoticed until mortality spikes.',
+        'Traditional gravity feeders continuously drop and pile feed into open trays, causing chickens to scratch, scatter, and contaminate expensive feed. Meanwhile, industrial automated feeding lines cost tens of millions of rupiah and are far too complex for smallholder poultry farms.',
       contextPoints: [
-        'Farmers juggle feeding, coop sanitation, and record-keeping manually without centralized telemetry.',
-        'Off-the-shelf industrial feeders cost tens of millions of rupiah and are too rigid for smallholder coops.',
-        'Existing IoT dashboards felt overly technical for daily farm operators checking status on mid-range smartphones.',
+        'Gravity-fed troughs trigger scratching behavior that wastes feed and degrades coop hygiene.',
+        'Commercial poultry automation systems (Rp26M–Rp28M+) are financially out of reach for smallholder farmers.',
+        'Needed a modular, hygienic, high-torque rotating plate mechanism capable of handling up to 8 kg of feed without jamming.',
       ],
     },
     brainstorm: {
       empathy: {
         mindset:
-          'Farmers want dependable automation that feels like an intuitive farm companion — not a complicated engineering console.',
+          'Farmers need a simple, rugged machine that dispenses exact portions on schedule — even when rural Wi-Fi drops.',
         painPoints: [
-          'Feed jamming inside narrow hoppers during humid mornings.',
-          'Fear of missed feeding cycles when Wi-Fi drops in rural coops.',
-          'Zero visibility into daily feed cost, flock age, and coop air quality in one place.',
+          'Feed jamming inside narrow hoppers under humid tropical coop mornings.',
+          'Open-loop motor timers drift in portion weight as hopper fill level changes.',
+          'Chicks and mature birds eat at completely different heights, requiring flexible mounting.',
         ],
       },
       journey: {
-        flow: 'Pair Device → Set Daily Feeding Slots → Monitor Coop Health → Ask AI Advisor → Track Farm Finance',
+        flow: 'Fill 8L Hopper → Attach 18cm Legs (Optional) → Sync 10 NVS Schedules → Closed-Loop SN04-N Dispensing → Live Microclimate Telemetry',
         bottlenecks: [
-          'Complex Wi-Fi provisioning for non-technical users — solved via OTP WhatsApp (Fonnte) + one-tap device binding.',
-          'Need for offline resilience — solved with local FreeRTOS schedule execution synced via node-cron & HiveMQ.',
-          'Visualizing live coop state quickly — solved with an interactive isometric coop card inside the Flutter home screen.',
+          'Portion drift under varying feed weight — solved with a metal-tagged rotating plate + SN04-N inductive sensor counting exact revolutions.',
+          'Power connector dislodging & body alignment — refined across July → October 2026 iterations with power lock, shaft lock, and body lock mechanisms.',
+          'Coop Wi-Fi dropouts — solved via Dual-Core FreeRTOS separating networkTask (Core 0) from deterministic feederTask (Core 1) with 10 NVS offline schedule slots.',
         ],
       },
       principles: [
         {
-          title: 'Anti-Jam Mechanical Precision',
-          desc: 'High-torque NEMA 23 stepper paired with TB6600 driver and custom 3D-printed conical hopper + ribbed dispersion base.',
+          title: 'Closed-Loop Gram Precision',
+          desc: 'SN04-N inductive proximity sensor detects each metal-tagged plate revolution to deliver repeatable, jam-free dosing.',
         },
         {
-          title: 'Tactile, Friendly Mobile UX',
-          desc: 'Warm farm-first visual hierarchy in Flutter (BLoC) with instant feeding triggers, weather sync (Open-Meteo), and WhatsApp OTP.',
+          title: 'Modular Growth-Stage Ergonomics',
+          desc: 'Runs flush on the coop floor for DOC chicks or snaps onto 18 cm detachable legs for mature broilers and layers.',
         },
         {
-          title: 'Actionable AI Diagnostics',
-          desc: 'Groq-powered assistant receives real-time temperature, humidity, ammonia, and flock-day context before answering.',
+          title: 'Dual-Core Deterministic Safety',
+          desc: 'Core 1 handles homing, RISING interrupts, stepper torque, and safety lock completely independent of Core 0 cloud sync and OTA updates.',
         },
       ],
     },
     architecture: {
-      headline: 'End-to-end hardware, MQTTS telemetry, and decoupled Express backend.',
+      headline: 'Custom 24V PCB, NEMA 23 actuation, and Dual-Core FreeRTOS v2.3 firmware.',
       description:
-        'Every ioPakan unit runs deterministic FreeRTOS tasks separating stepper motor actuation, sensor polling, and MQTTS heartbeat recovery so feeding never stalls even under flaky rural connectivity.',
+        'Collaborated with Farhan Ibnu Fajar (Electrical Engineering) to design a custom 24V PCB integrating the TB6600 stepper driver, LM2596HV DC-DC converter, ESP32, SN04-N inductive sensor, DHT22, and MQ-135 ammonia sensor.',
       steps: [
         {
           step: '01',
-          title: 'Hardware & Enclosure',
-          detail: 'Custom CAD multi-part hopper, conical pyramid baffle, NEMA 23 bracket, and detachable legs printed for quick coop maintenance.',
+          title: 'Mechanical CAD & Iterations',
+          detail: 'Started Jan 2026 in Onshape & Plasticity; 3D printed v1 in Jun 2026 and iterated through Oct 2026 (narrowed plate, shaft lock, body lock, power lock, sensor bay).',
         },
         {
           step: '02',
-          title: 'Firmware & MQTTS',
-          detail: 'ESP32 running FreeRTOS communicating over encrypted HiveMQ MQTTS with automatic reconnect and local schedule fallback.',
+          title: 'Custom Electronics & PCB',
+          detail: '24V supply with LM2596HV step-down, TB6600 driver for NEMA 23 (up to 8 kg load), SN04-N inductive proximity sensor, DHT22, and MQ-135.',
         },
         {
           step: '03',
-          title: 'Decoupled Backend',
-          detail: 'Express.js + PostgreSQL + node-cron scheduler, bcrypt auth, Fonnte WhatsApp OTP, and Groq LLM context injection.',
+          title: 'FreeRTOS Core 0 — networkTask()',
+          detail: 'WiFiManager provisioning, automatic offline fallback, HiveMQ MQTTS over TLS, DHT22/MQ-135 telemetry, heartbeat, NTP sync, and OTA firmware updates.',
         },
         {
           step: '04',
-          title: 'Flutter Control App',
-          detail: 'BLoC state management with interactive coop dashboard, feed scheduling, health logs, and financial tracking.',
+          title: 'FreeRTOS Core 1 — feederTask()',
+          detail: 'Safety homing, SN04-N RISING interrupt counting, 10 daily NVS schedule slots, NEMA 23 stepper actuation, safety lock, and completion events.',
         },
       ],
     },
     gallery: [
-      { src: '/images/projects/iopakan/cover.png', caption: 'IoTernak App hero paired with the green ioPakan hopper geometry', tag: 'Product Hero' },
-      { src: '/images/projects/iopakan/overview.png', caption: 'Hardware & mobile app companion overview in field context', tag: 'Ecosystem' },
-      { src: '/images/projects/iopakan/flowchart.png', caption: 'Full mobile & web application flowchart from OTP onboarding to AI assistant', tag: 'System Flow' },
-      { src: '/images/projects/iopakan/stack.png', caption: 'Flutter BLoC, Express.js, PostgreSQL, HiveMQ MQTTS, Groq & Fonnte architecture', tag: 'Architecture' },
+      { src: '/images/projects/iopakan-hw/cover.png', caption: 'ioPakan V3 — 3D-engineered smart poultry feeder with removable top lid and embossed emblem', tag: 'Product Hero' },
+      { src: '/images/projects/iopakan-hw/exploded.png', caption: 'Exploded mechanical CAD assembly: lid, 8L hopper, rotating dosing plate, housing, conical baffle, shaft lock & modular legs', tag: 'Exploded CAD' },
+      { src: '/images/projects/iopakan-hw/pcb-schematic.png', caption: 'Custom 24V PCB (collaboration with Farhan Ibnu Fajar) and complete ESP32 / TB6600 / SN04-N / DHT22 / MQ-135 architecture', tag: 'Electronics & PCB' },
+      { src: '/images/projects/iopakan-hw/freertos.png', caption: 'Dual-Core FreeRTOS v2.3 firmware flowchart separating Core 0 networkTask() and Core 1 feederTask()', tag: 'Firmware Flow' },
+      { src: '/images/projects/iopakan-hw/iterations.png', caption: 'Hardware evolution from July 2026 to October 2026: power lock, narrowed shaft-lock plate, body lock & integrated sensors', tag: 'Iterations' },
+      { src: '/images/projects/iopakan-hw/specs.png', caption: 'Key hardware specs: Ammonia/Temp/Humidity sensing, zero spillage, 1.5W idle / 25W motor, 360° dispersion, 8L hopper', tag: 'Specifications' },
+      { src: '/images/projects/iopakan-hw/mechanics.png', caption: '18 cm adjustable growth-stage height, 8 kg NEMA 23 torque validation & SN04-N closed-loop revolution sensing', tag: 'Mechanical Engineering' },
+      { src: '/images/projects/iopakan-hw/fieldtest.png', caption: 'Field-tested across real poultry coops with live flocks in Banyumas', tag: 'Field Validation' },
     ],
     outcome: {
       delivered: [
-        'Commercialized and sold 7 hardware units (5 ioPeka air monitors & 2 ioPakan feeders) to real farms in Banyumas.',
-        'Won IDR 30M+ in national grants & competitions (PKM 2025, P2MW 2026, 1st Place Business Venture, Top 30 Pertamuda).',
-        'Validated 3 iterative firmware releases under continuous humid farm operation.',
+        'Engineered, 3D-printed, and field-validated multiple ioPakan hardware revisions across real poultry coops.',
+        'Commercialized 7 IoTernak hardware units in Banyumas and secured IDR 30M+ in national grants & venture funding.',
+        'Achieved jam-free 8 kg load rotation with closed-loop SN04-N gram-level precision and 1.5W idle consumption.',
       ],
       remains: [
-        'Transitioning 3D-printed enclosure panels to injection-molded weatherproof shells for 100+ unit scaling.',
-        'Adding solar + LiFePO4 battery backup pack for fully off-grid remote coops.',
+        'Transitioning 3D-printed shells to injection-molded weatherproof enclosures for 100+ unit production.',
+        'Adding solar + LiFePO4 battery backup for off-grid rural poultry coops.',
+      ],
+    },
+  },
+  {
+    slug: 'ioternak-app',
+    title: 'IoTernak App',
+    shortTitle: 'IoTernak App',
+    subtitle: 'Flutter Farm Companion App, MQTTS Telemetry Backend & Groq AI Coop Advisor',
+    year: '2025–2026',
+    role: 'Founder, Full-Stack & Mobile Engineer',
+    organization: 'IoTernak',
+    period: 'Feb 2025 – Sep 2026',
+    status: 'Deployed',
+    category: 'Full-Stack',
+    featured: true,
+    has3DModel: null,
+    coverImage: '/images/projects/iopakan/cover.png',
+    accentColor: '#16a34a',
+    summary:
+      'The complete software ecosystem powering ioPakan and smallholder poultry farms — built end-to-end with Flutter (BLoC), Node.js/Express, PostgreSQL, HiveMQ MQTTS over TLS, OTA firmware delivery, Fonnte WhatsApp OTP, Open-Meteo weather sync, and Groq AI ("Prof. Jago") coop advisor.',
+    links: [
+      {
+        label: 'GitHub — Flutter Mobile App',
+        url: 'https://github.com/Araraga/ioternak_app',
+        type: 'github',
+      },
+      {
+        label: 'GitHub — Node.js & MQTT Backend',
+        url: 'https://github.com/Araraga/ioternak_backend',
+        type: 'github',
+      },
+    ],
+    stack: [
+      'Flutter (BLoC)',
+      'Dart',
+      'Node.js / Express',
+      'PostgreSQL',
+      'HiveMQ MQTTS (TLS)',
+      'Groq AI SDK',
+      'Fonnte WhatsApp OTP',
+      'Open-Meteo + node-cron',
+    ],
+    metrics: [
+      { value: 'IDR 30M+', label: 'Competitive Grants & Venture Funding' },
+      { value: '10 Slots', label: 'Daily Automated Feed Schedules per Unit' },
+      { value: 'MQTTS', label: 'Real-Time TLS Telemetry & OTA Server' },
+      { value: 'Top 30', label: 'Pertamuda Energy & Sustainability' },
+    ],
+    background: {
+      headline: 'Existing IoT dashboards felt like cold engineering consoles — not a daily companion for farmers.',
+      narrative:
+        'Smallholder poultry farmers check their coops on mid-range Android smartphones between physical chores. They needed one warm, friendly app that binds hardware in seconds, schedules feeding slots, monitors ammonia/temperature/humidity, logs farm finances, and explains coop health in plain Indonesian.',
+      contextPoints: [
+        'Farmers previously tracked feed costs, flock age, mortality, and schedules on paper or scattered chat notes.',
+        'Non-technical users struggled with email/password onboarding — solved with Fonnte WhatsApp OTP authentication.',
+        'Raw sensor numbers (ppm, °C, %) mean little without actionable poultry husbandry guidance.',
+      ],
+    },
+    brainstorm: {
+      empathy: {
+        mindset:
+          'Farmers want a friendly farm companion that shows coop health at a glance and tells them exactly what to do next.',
+        painPoints: [
+          'Overly technical IoT graphs that confuse daily farm operators.',
+          'Forgetting feeding schedule changes across broiler, layer, and kampung growth phases.',
+          'No unified place connecting device telemetry, local weather, financial cashflow, and poultry advice.',
+        ],
+      },
+      journey: {
+        flow: 'WhatsApp OTP Login → Select Poultry Type & Flock Size → Pair ioPakan via Device Code → Schedule Feeding & Monitor Coop → Consult Prof. Jago AI',
+        bottlenecks: [
+          'Complex device provisioning — solved with one-tap device binding code directly inside the Flutter app.',
+          'Generic AI chatbots lacking farm context — solved by injecting real-time ammonia, temperature, humidity, weather, and flock-day data into Groq prompts.',
+          'Reliable schedule execution & firmware updates — solved with Express.js node-cron scheduler + OTA firmware server bridged over HiveMQ MQTTS.',
+        ],
+      },
+      principles: [
+        {
+          title: 'Playful, Warm Isometric UX',
+          desc: 'Interactive isometric coop home screen turns real-time sensor health and flock status into an immediately readable visual world.',
+        },
+        {
+          title: 'Context-Aware AI Advisor ("Prof. Jago")',
+          desc: 'Groq LLM receives live coop microclimate, ammonia levels, and flock age to give tailored ventilation and feeding recommendations.',
+        },
+        {
+          title: 'Full Farm Operations in One App',
+          desc: 'Unifies hardware control, 10-slot feed scheduler, Open-Meteo Purwokerto weather advisories, and financial profit/expense ledgers.',
+        },
+      ],
+    },
+    architecture: {
+      headline: 'Flutter BLoC client talking to a decoupled Node.js backend and HiveMQ Cloud TLS broker.',
+      description:
+        'The Express.js backend orchestrates REST APIs, a persistent HiveMQ MQTTS bridge, node-cron scheduling, OTA firmware distribution, Fonnte WhatsApp OTP, and Groq AI context injection backed by PostgreSQL.',
+      steps: [
+        {
+          step: '01',
+          title: 'Flutter (BLoC) Mobile Client',
+          detail: 'Onboarding wizard (commodity, flock size, region), isometric coop dashboard, device pairing, schedule picker, weather guide, and finance ledger.',
+        },
+        {
+          step: '02',
+          title: 'Node.js / Express REST & Scheduler',
+          detail: 'Handles JWT/bcrypt auth, Fonnte WhatsApp OTP, PostgreSQL persistence, node-cron feed triggers, and OTA firmware hosting.',
+        },
+        {
+          step: '03',
+          title: 'HiveMQ Cloud MQTTS Bridge',
+          detail: 'Bi-directional MQTT over TLS linking mobile commands and live DHT22/MQ-135 sensor streams to every deployed ioPakan unit.',
+        },
+        {
+          step: '04',
+          title: 'Groq AI & External Services',
+          detail: 'Injects live coop telemetry into Groq AI ("Prof. Jago") alongside Open-Meteo local weather forecasts.',
+        },
+      ],
+    },
+    gallery: [
+      { src: '/images/projects/ioternak-app/app-screens.png', caption: 'IoTernak Flutter UI: isometric coop home, onboarding wizard, farm finance, weather advisory, ioPakan pairing, schedule modal & Prof. Jago AI', tag: 'Mobile UI' },
+      { src: '/images/projects/ioternak-app/cloud-arch.png', caption: 'End-to-end cloud architecture: ioPakan ↔ HiveMQ Cloud MQTTS ↔ Node.js Backend (Groq, Fonnte, OTA) ↔ Flutter Client', tag: 'Cloud Architecture' },
+      { src: '/images/projects/iopakan/flowchart.png', caption: 'Complete application user & system flowchart from OTP onboarding to AI assistant', tag: 'System Flow' },
+      { src: '/images/projects/iopakan/stack.png', caption: 'Flutter BLoC, Express.js, PostgreSQL, HiveMQ MQTTS, Groq & Fonnte technology stack', tag: 'Tech Stack' },
+    ],
+    outcome: {
+      delivered: [
+        'Built the entire Flutter mobile app and Node.js/PostgreSQL/MQTTS backend powering live ioPakan deployments.',
+        'Delivered real-time coop monitoring, 10-slot feed scheduling, financial tracking, and Prof. Jago AI diagnostics.',
+        'Won national grants & awards (PKM 2025, P2MW 2026, 1st Place Business Venture, Top 30 Pertamuda).',
+      ],
+      remains: [
+        'Adding multi-coop team roles for commercial farm operators managing 5+ feeders simultaneously.',
+        'Expanding automated FCR (Feed Conversion Ratio) forecasting analytics.',
       ],
     },
   },
@@ -195,15 +356,42 @@ export const PROJECTS: ProjectItem[] = [
     coverImage: '/images/projects/nodus/cover.png',
     accentColor: '#22c55e',
     summary:
-      'A rugged clip-on LoRa/GPS hiker tracker (Ø 110×44mm, ESP32-C3 Super Mini, LoRa E220-900T, GPS NEO-6M) paired with a multi-slot Basecamp Charging Station and React telemetry app — field-tested on Mt. Prau (2,565 MDPL) via Patakbanteng.',
+      'A rugged clip-on LoRa/GPS hiker tracker (Ø 110×44mm, ESP32-C3 Super Mini, LoRa E220-900T, GPS NEO-6M) paired with an ESP8266 OLED Basecamp Gateway, MQTT backend, Leaflet Command Center web dashboard, and React Native app — field-tested on Mt. Prau (2,565 MDPL) via Patakbanteng.',
+    links: [
+      {
+        label: 'GitHub — Tracker Firmware (ESP32/LoRa)',
+        url: 'https://github.com/Araraga/nodus-firmware',
+        type: 'github',
+      },
+      {
+        label: 'GitHub — Basecamp Gateway (ESP8266)',
+        url: 'https://github.com/Araraga/nodus-basecamp',
+        type: 'github',
+      },
+      {
+        label: 'GitHub — MQTT & REST Backend',
+        url: 'https://github.com/Araraga/nodus-backend',
+        type: 'github',
+      },
+      {
+        label: 'GitHub — Command Center Web',
+        url: 'https://github.com/Araraga/nodus-web',
+        type: 'github',
+      },
+      {
+        label: 'GitHub — Mobile App (React Native)',
+        url: 'https://github.com/Araraga/nodus-mobile',
+        type: 'github',
+      },
+    ],
     stack: [
       'ESP32-C3 Super Mini',
       'LoRa E220-900T',
       'GPS NEO-6M',
-      'FreeRTOS',
-      'React Native / Web',
-      'PostgreSQL',
-      'MQTT',
+      'ESP8266 Gateway',
+      'React Native (Expo)',
+      'React + Leaflet',
+      'Node.js + MQTT',
       'CAD (Ø110×44mm)',
     ],
     metrics: [
@@ -268,7 +456,7 @@ export const PROJECTS: ProjectItem[] = [
         {
           step: '02',
           title: 'Off-Grid LoRa Packet Protocol',
-          detail: 'Periodic latitude, longitude, elevation, battery, and SOS priority packets transmitted to basecamp receiver without GSM.',
+          detail: 'Periodic latitude, longitude, elevation, battery, and SOS priority packets transmitted to the ESP8266 OLED Basecamp Gateway without GSM.',
         },
         {
           step: '03',
@@ -278,7 +466,7 @@ export const PROJECTS: ProjectItem[] = [
         {
           step: '04',
           title: 'Basecamp & Family App',
-          detail: 'Real-time elevation profile, active expedition count, trail density heatmap, and instant SOS alerts.',
+          detail: 'Real-time Leaflet Command Center, elevation profile, active expedition count, and React Native family tracking app.',
         },
       ],
     },
@@ -294,11 +482,132 @@ export const PROJECTS: ProjectItem[] = [
       delivered: [
         'Completed 4 CAD hardware revisions and full 3D-printed PETG field prototypes.',
         'Successfully logged 8 hours 17 minutes of continuous GPS/LoRa telemetry across Mt. Prau (2,565 MDPL).',
-        'Built end-to-end Basecamp Web Dashboard + React Mobile companion app.',
+        'Built end-to-end 5-repository ecosystem: Tracker Firmware, Basecamp Gateway, MQTT Backend, Command Center Web & Mobile App.',
       ],
       remains: [
         'Multi-hop LoRa relay repeater nodes for deep valley shadow zones.',
         'IP67 silicone O-ring gasket molding for monsoon-grade waterproofing.',
+      ],
+    },
+  },
+  {
+    slug: 'turbion-calibre-t130',
+    title: 'Turbion Calibre T-130',
+    shortTitle: 'Turbion T-130',
+    subtitle: 'Skeletonized One-Minute Mechanical Desk Tourbillon (Parametric CAD & Horology)',
+    year: '2026',
+    role: 'Mechanical & Parametric CAD Engineer',
+    organization: 'Independent Horology Engineering',
+    period: '2026',
+    status: 'Production',
+    category: 'IoT & Hardware',
+    featured: true,
+    has3DModel: null,
+    coverImage: '/images/projects/turbion/cover.png',
+    accentColor: '#eab308',
+    summary:
+      'A fully parametric, manufacturable One-Minute Mechanical Desk Tourbillon (138 × 153 × 53.95 mm) engineered in Python/OpenCASCADE with 32 unique STEP/STL parts, 40/40 verified valid B-Rep solids, a 2.0 Hz (14,400 vph) Swiss Lever Club-Tooth Escapement, 60:1 tourbillon cage, and 12:1 true-involute motion works.',
+    links: [
+      {
+        label: 'GitHub — CAD Assembly, STEP/STL & Specs',
+        url: 'https://github.com/Araraga/turbion-calibre-t130',
+        type: 'github',
+      },
+    ],
+    stack: [
+      'Python Parametric CAD',
+      'OpenCASCADE (OCP)',
+      'STEP / STL Manufacturing',
+      'Involute Gear Math',
+      'Swiss Lever Escapement',
+      'FDM / SLA / CNC DFM',
+    ],
+    metrics: [
+      { value: '32 Parts', label: 'Unique STEP + STL Parts (64 Files + Full Assembly)' },
+      { value: '40 / 40', label: 'Verified Watertight OpenCASCADE B-Rep Solids' },
+      { value: '2.0 Hz', label: '14,400 vph Swiss Lever Club-Tooth Escapement' },
+      { value: '60 : 1', label: 'Exact One-Minute Tourbillon & 12:1 Motion Works' },
+    ],
+    background: {
+      headline: 'Translating haute-horlogerie tourbillon kinematics into a manufacturable, zero-binding desk calibre.',
+      narrative:
+        'Mechanical tourbillons are famously unforgiving: microscopic gear profile errors or excessive friction cause the escapement to stall immediately. Turbion Calibre T-130 was engineered from first-principles horology math so every tooth, bridge, and cage bearing can be manufactured on FDM/SLA printers or CNC brass/steel.',
+      contextPoints: [
+        'Full 138 × 153 × 53.95 mm desk-scale architecture with skeletonized 124 mm mainplate exposing the entire going train.',
+        'True involute spur gear geometry (20° pressure angle) with controlled 0.16–0.22 mm backlash prevents print-tolerance binding.',
+        'Every single part verified programmatically for watertight B-Rep validity (`open_shell_count = 0`).',
+      ],
+    },
+    brainstorm: {
+      empathy: {
+        mindset:
+          'Makers and horology enthusiasts want an open, deeply documented mechanical masterpiece that actually meshes and ticks cleanly.',
+        painPoints: [
+          'Decorative 3D-printed watch models that use fake non-involute teeth and jam during assembly.',
+          'Missing BOMs, print tolerances, and assembly order across complex multi-part mechanical kits.',
+          'Fragile high-frequency hairsprings that fatigue quickly in desktop-scale polymers.',
+        ],
+      },
+      journey: {
+        flow: 'Parametric Gear & Kinematics Math → OpenCASCADE B-Rep Generation → 40-Solid Geometry Validation → STEP/STL Export → Assembly Guide',
+        bottlenecks: [
+          'Escapement longevity at desk scale — solved by tuning oscillation to 2.0 Hz (14,400 vph / 120 bpm) for dramatic visual motion and reduced gear wear.',
+          'Manual winding ergonomics — solved with a 1:45 o’clock (37.52°) manual winding crown driving a dual-stage contrate crown wheel, 32T ratchet wheel, and integrated spring click pawl.',
+        ],
+      },
+      principles: [
+        {
+          title: 'True Horological Ratios',
+          desc: 'Exact 60:1 tourbillon rotation from the center wheel and exact 12:1 cannon-pinion to hour-wheel motion works.',
+        },
+        {
+          title: 'Zero-Defect B-Rep Rigor',
+          desc: 'All 40 solids programmatically verified watertight in OpenCASCADE with controlled 0.16–0.22 mm meshing backlash.',
+        },
+        {
+          title: 'Print & CNC Ready',
+          desc: 'Ships with complete BOM, 64 individual STEP/STL part files, full assembly, and step-by-step horology assembly guide.',
+        },
+      ],
+    },
+    architecture: {
+      headline: 'Complete mechanical watchmaking architecture from winding crown to 40mm tourbillon cage.',
+      description:
+        'Organizes the calibre into four precision mechanical subsystems: manual crown winding, mainspring barrel & going train, 12:1 motion works, and the 6 o’clock bridged one-minute tourbillon carriage.',
+      steps: [
+        {
+          step: '01',
+          title: 'Manual Crown Winding',
+          detail: '1:45 o’clock (37.52°) crown driving dual-stage contrate wheel, barrel winding gear, 32T ratchet wheel, and spring-guided click pawl.',
+        },
+        {
+          step: '02',
+          title: 'Going Train & 12:1 Motion Works',
+          detail: 'True 20° involute spur gears: Cannon Pinion (10T) → Minute Wheel (30T) / Minute Pinion (8T) → Hour Wheel (32T).',
+        },
+        {
+          step: '03',
+          title: 'One-Minute Tourbillon & Escapement',
+          detail: '40.0 mm skeletonized cage at 6 o’clock housing a 15-tooth Swiss Lever Club-Tooth Escapement, pallet fork, and impulse roller at 2.0 Hz.',
+        },
+        {
+          step: '04',
+          title: 'Automated Verification & Renders',
+          detail: 'Python CAD pipeline validates 40/40 B-Rep solids, exports STEP/STL packages, and generates studio horology renders.',
+        },
+      ],
+    },
+    gallery: [
+      { src: '/images/projects/turbion/cover.png', caption: 'Turbion Calibre T-130 studio hero render — skeletonized mainplate, desk stand, and 6 o’clock tourbillon cage', tag: 'Studio Render' },
+      { src: '/images/projects/turbion/dial-top.png', caption: 'Top dial view showing concentric involute gear train, winding crown at 1:45, and 40mm tourbillon bridge', tag: 'Dial Architecture' },
+    ],
+    outcome: {
+      delivered: [
+        'Engineered 32 unique parametric CAD parts (64 STEP/STL files) + full 40-solid watertight assembly.',
+        'Authored comprehensive horology specification, BOM, and FDM/SLA/CNC manufacturing & assembly guide.',
+      ],
+      remains: [
+        'CNC-machined brass and stainless-steel showcase build with sapphire crystal exhibition bezel.',
       ],
     },
   },
@@ -319,6 +628,7 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: '#0ea5e9',
     summary:
       'Designed, wired, programmed (WT32-ETH01, FreeRTOS), and deployed 7 industrial multi-sensor IoT automation panels monitoring pH, TDS, BME680 microclimate, water temperature, and flow rate across commercial melon greenhouses in Central Java.',
+    links: [],
     stack: ['WT32-ETH01', 'FreeRTOS', 'pH & TDS Probes', 'BME680', 'Water Flow Sensor', 'Relay Automation', 'Ethernet / HTTP'],
     metrics: [
       { value: '7 Units', label: 'Deployed in Live Melon Greenhouses' },
@@ -400,6 +710,13 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: '#d97706',
     summary:
       'Architected a full-stack company profile, dynamic Admin CMS, and order-code-based 3D CAD client preview portal using Next.js 15, Three.js, and offline OpenCASCADE WASM (occt-import-js) supporting .step, .stl, .obj, and .glb inspection with direct revision approvals.',
+    links: [
+      {
+        label: 'GitHub Repository',
+        url: 'https://github.com/Araraga/bily-interior-purwokerto',
+        type: 'github',
+      },
+    ],
     stack: ['Next.js 15', 'React 19', 'TypeScript', 'Three.js', 'OpenCASCADE WASM', 'Prisma', 'SQLite', 'HMAC-SHA256 / Zod'],
     metrics: [
       { value: '4 Formats', label: 'Client-Side .STEP, .STL, .OBJ & .GLB' },
@@ -464,6 +781,172 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
+    slug: 'atmalab-uaj',
+    title: 'AtmaLab UAJ',
+    shortTitle: 'AtmaLab',
+    subtitle: 'Integrated Laboratory & Equipment Borrowing System with K3 Compliance',
+    year: '2026',
+    role: 'Full-Stack Web Developer',
+    organization: 'Universitas Atma Jaya',
+    period: '2026',
+    status: 'Production',
+    category: 'Full-Stack',
+    featured: false,
+    has3DModel: null,
+    coverImage: '/images/projects/atmalab/cover.svg',
+    accentColor: '#10b981',
+    summary:
+      'An integrated laboratory room and equipment borrowing web application for Universitas Atma Jaya built with Next.js 16 (Turbopack), React 19, TypeScript, and Tailwind CSS v4 — structured around K3 safety compliance for food-processing, thermal, and cold-chain storage equipment.',
+    links: [
+      {
+        label: 'GitHub Repository',
+        url: 'https://github.com/Araraga/atmalab-uaj',
+        type: 'github',
+      },
+    ],
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Context API', 'Lucide Icons', 'K3 Compliance'],
+    metrics: [
+      { value: 'Next.js 16', label: 'App Router + Turbopack Architecture' },
+      { value: 'K3 Ready', label: 'Built-In Safety & SOP Verification Flow' },
+      { value: 'RBAC', label: 'Role-Based Student, Assistant & Admin Modules' },
+    ],
+    background: {
+      headline: 'Paper logbooks cannot enforce K3 safety standards for thermal and cold-chain lab equipment.',
+      narrative:
+        'University food-processing and thermal laboratories manage high-risk equipment (autoclaves, ovens, cold-chain freezers) shared across dozens of practicum groups. Manual borrowing forms created booking collisions and missed K3 safety checks.',
+      contextPoints: [
+        'Needed clear booking traceability across equipment units, laboratory rooms, and user roles.',
+        'Required K3 safety indicators and operational checklists embedded directly into the borrowing flow.',
+      ],
+    },
+    brainstorm: {
+      empathy: {
+        mindset: 'Lab assistants need instant visibility over who holds each instrument and whether K3 prerequisites were cleared.',
+        painPoints: [
+          'Double-booked thermal and cold-chain lab slots.',
+          'Slow manual approval and return verification.',
+          'Unclear real-time equipment availability for students.',
+        ],
+      },
+      journey: {
+        flow: 'Select Role Workspace → Browse Lab Rooms & Equipment → Complete K3 Checklist → Submit Booking → Return & Audit',
+        bottlenecks: [
+          'Keeping complex lab schedules scannable — solved with a high-contrast emerald Bento-Grid layout and monospace booking/temperature indicators.',
+        ],
+      },
+      principles: [
+        { title: 'K3-First Ergonomics', desc: 'Embeds occupational safety checks directly into the reservation workflow rather than treating them as afterthoughts.' },
+        { title: 'Role-Based Clarity', desc: 'Dedicated workspace modules managed cleanly through a centralized TypeScript LabProvider.' },
+      ],
+    },
+    architecture: {
+      headline: 'Single-Page Workspace with Role-Based Module Separation in Next.js 16 + TypeScript.',
+      description:
+        'Strict TypeScript domain models (`User`, `Equipment`, `Booking`, `LabRoom`) flow through a centralized `LabProvider` context with persistent state and Tailwind CSS v4 bento styling.',
+      steps: [
+        { step: '01', title: 'Typed Domain Models', detail: 'Enforced strict interfaces for equipment categories (food processing, thermal, cold-chain), K3 flags, and booking lifecycles.' },
+        { step: '02', title: 'Role-Based Workspace', detail: 'Separated student borrowing views from lab assistant & admin approval/audit modules.' },
+        { step: '03', title: 'Bento-Grid UI System', detail: 'Crafted emerald-accented Tailwind v4 bento grids with Geist & Geist Mono telemetry badges.' },
+      ],
+    },
+    gallery: [
+      { src: '/images/projects/atmalab/cover.svg', caption: 'AtmaLab UAJ — Integrated Laboratory & K3 Compliance Platform (swap screenshot via Admin CMS)', tag: 'System Overview' },
+    ],
+    outcome: {
+      delivered: [
+        'Delivered a complete Next.js 16 + React 19 laboratory & equipment borrowing platform tailored to UAJ K3 standards.',
+      ],
+      remains: [
+        'Connecting PostgreSQL + institutional SSO for campus-wide multi-faculty deployment.',
+      ],
+    },
+  },
+  {
+    slug: 'betternak-web',
+    title: 'Betternak Web & CMS',
+    shortTitle: 'Betternak Web',
+    subtitle: 'Interactive Three.js 3D CAD Showcase & Express Admin CMS for ioPakan',
+    year: '2026',
+    role: 'Full-Stack & WebGL Engineer',
+    organization: 'IoTernak / Betternak',
+    period: '2026',
+    status: 'Deployed',
+    category: 'Full-Stack',
+    featured: false,
+    has3DModel: null,
+    coverImage: '/images/projects/betternak/cover.svg',
+    accentColor: '#22c55e',
+    summary:
+      'A decoupled 3D product showcase and dynamic Content Management System for the Betternak • ioPakan Smart Feeder — pairing a Three.js + GSAP + Vite WebGL 8-part anatomy explorer & pellet cascade physics simulation with an Express.js Admin CMS and media library.',
+    links: [
+      {
+        label: 'GitHub Repository',
+        url: 'https://github.com/Araraga/Betternak-Web',
+        type: 'github',
+      },
+      {
+        label: 'Live 3D Showcase',
+        url: 'http://149.41.211.110/betternak/',
+        type: 'live',
+      },
+    ],
+    stack: ['Three.js', 'GSAP', 'Vite', 'Draco 3D', 'Node.js / Express', 'Dynamic JSON CMS', 'Media Upload API'],
+    metrics: [
+      { value: '8 Parts', label: 'Interactive 3D CAD Anatomy Explorer' },
+      { value: 'Physics', label: 'Real-Time WebGL Pellet Cascade Simulation' },
+      { value: 'Full CMS', label: 'Dynamic Copy, Specs, Gallery & WhatsApp Orders' },
+    ],
+    background: {
+      headline: 'Selling hardware online requires letting buyers inspect the internal engineering in 3D.',
+      narrative:
+        'Static product photos fail to explain why ioPakan’s rotating dosing plate and conical baffle outperform cheap gravity feeders. Betternak Web turns the actual CAD assembly into an interactive WebGL showroom backed by a non-technical Admin CMS for the business team.',
+      contextPoints: [
+        'Separated `betternak-website` (Vite + Three.js + GSAP) from `betternak-admin` (Express CMS + media uploads).',
+        'Enabled non-technical team members to update specs, gallery photos, and WhatsApp order flows without touching code.',
+      ],
+    },
+    brainstorm: {
+      empathy: {
+        mindset: 'Prospective farm buyers want to see how the feeder works inside and order immediately via WhatsApp.',
+        painPoints: [
+          'Hard to communicate internal anti-jam mechanics through 2D brochures.',
+          'Frequent copy, pricing, and field-photo updates required developer intervention.',
+        ],
+      },
+      journey: {
+        flow: 'Scroll 3D CAD Anatomy → Watch Pellet Cascade Physics → Inspect Technical Specs & Farm Gallery → Order via WhatsApp',
+        bottlenecks: [
+          'Large 3D CAD assets slowing initial page load — solved with Draco mesh compression and progressive content hydration.',
+        ],
+      },
+      principles: [
+        { title: 'Interactive 3D Storytelling', desc: 'GSAP scroll timelines drive real Three.js exploded anatomy and pellet cascade physics.' },
+        { title: 'Zero-Code Content Ops', desc: 'Dedicated Express Admin SPA controls hero copy, specs, anatomy callouts, gallery media, and WhatsApp CTAs.' },
+      ],
+    },
+    architecture: {
+      headline: 'Decoupled Vite + Three.js frontend hydrated live from a Node.js / Express CMS.',
+      description:
+        'Deployed live under Nginx + PM2 with isolated subpath routing (`/betternak/` and `/betternak-admin/`) and direct static media caching.',
+      steps: [
+        { step: '01', title: 'Three.js + GSAP 3D Showroom', detail: 'Draco-compressed ioPakan GLB, 8-component exploded anatomy, and real-time pellet cascade simulation.' },
+        { step: '02', title: 'Express Admin CMS & Media Library', detail: 'REST APIs for dynamic text, specs, gallery uploads, and 3D asset management stored in `content.json`.' },
+        { step: '03', title: 'Production VPS Deployment', detail: 'Served behind Nginx with 30-day upload caching and zero conflict alongside IoTernak services.' },
+      ],
+    },
+    gallery: [
+      { src: '/images/projects/betternak/cover.svg', caption: 'Betternak Web — Three.js 3D CAD Showcase & Express Admin CMS (swap screenshot via Admin CMS)', tag: 'WebGL & CMS' },
+    ],
+    outcome: {
+      delivered: [
+        'Deployed live 3D hardware showcase and Express Admin CMS supporting real Betternak / ioPakan commercialization.',
+      ],
+      remains: [
+        'Adding interactive AR Quick Look / WebXR placement so farmers can preview ioPakan scale inside their coop.',
+      ],
+    },
+  },
+  {
     slug: 'isyara',
     title: 'Isyara',
     shortTitle: 'Isyara',
@@ -480,6 +963,7 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: '#2563eb',
     summary:
       'Award-winning mobile UX concept (2nd Place FESMARO 2025, Universitas Negeri Malang) combining playful dolphin mascot companionship ("Poris"), logic puzzles ("Pikir"), and interactive sign-language communication games ("Sapa") to make inclusive learning joyful for deaf children.',
+    links: [],
     stack: ['Figma', 'User Research', 'Gamification UX', 'Inclusive Design', 'Design System', 'Usability Testing'],
     metrics: [
       { value: '2nd Place', label: 'National UX Design FESMARO 2025' },
@@ -545,20 +1029,27 @@ export const PROJECTS: ProjectItem[] = [
     slug: 'arsip',
     title: 'Arsip',
     shortTitle: 'Arsip',
-    subtitle: 'Hyperlocal Physical Book-Sharing & Circular Literacy App',
-    year: '2025',
-    role: 'UX Researcher & Product Designer',
-    organization: 'Independent Case Study',
-    period: '2025',
-    status: 'Concept',
+    subtitle: 'Hyperlocal Physical Book-Sharing & Lending Android App (Kotlin + Jetpack Compose)',
+    year: '2025–2026',
+    role: 'UX Researcher, Product Designer & Android Developer',
+    organization: 'Independent Product',
+    period: '2025 – 2026',
+    status: 'Production',
     category: 'UI/UX Design',
     featured: false,
     has3DModel: null,
     coverImage: '/images/projects/arsip/cover.png',
     accentColor: '#7c3aed',
     summary:
-      'A hyperlocal book-sharing mobile experience designed from primary user interviews to combat book affordability barriers (6.3% of monthly minimum wage per book) and paper waste (11.2% of Indonesia waste composition).',
-    stack: ['Figma', 'User Interviews', 'Persona Modeling', 'Information Architecture', 'Mobile UI'],
+      'A hyperlocal book-sharing Android app designed from primary user interviews and built natively with Kotlin, Jetpack Compose, Hilt, Firebase, Cloudinary, and interactive ArcGIS maps to combat book affordability barriers (6.3% of monthly minimum wage per book) and paper waste (11.2% of Indonesia waste composition).',
+    links: [
+      {
+        label: 'GitHub — Android App (Kotlin / Compose)',
+        url: 'https://github.com/Araraga/arsip-book-sharing',
+        type: 'github',
+      },
+    ],
+    stack: ['Kotlin', 'Jetpack Compose', 'Hilt (DI)', 'Firebase', 'Cloudinary', 'ArcGIS Maps', 'Figma', 'User Research'],
     metrics: [
       { value: '11.2%', label: 'Paper & Cardboard Share of National Waste' },
       { value: '6.3%', label: 'Monthly Minimum Wage per New Book (5× US)' },
@@ -567,7 +1058,7 @@ export const PROJECTS: ProjectItem[] = [
     background: {
       headline: 'Readers love physical books, yet high prices and shelf clutter stall circular reading.',
       narrative:
-        'Through direct interviews with Indonesian book readers alongside SIPSN KLHK environmental data, Arsip uncovers why finished books gather dust while nearby readers struggle to afford new titles.',
+        'Through direct interviews with Indonesian book readers alongside SIPSN KLHK environmental data, Arsip uncovers why finished books gather dust while nearby readers struggle to afford new titles — and brings the UX research all the way into a native Android implementation.',
       contextPoints: [
         '76% of interviewed readers explicitly wanted an app showing available physical books within a nearby radius.',
         'Buying a single new book consumes ~6.3% of Indonesia’s monthly minimum wage — 5× heavier than in the US (2.5%).',
@@ -583,9 +1074,9 @@ export const PROJECTS: ProjectItem[] = [
         ],
       },
       journey: {
-        flow: 'Set Local Radius (e.g. Banyumas) → Browse Nearby Shelves → Request Borrow → Meet & Exchange → Return & Rate',
+        flow: 'Set Local Radius (e.g. Banyumas) → Browse Nearby Shelves on ArcGIS Map → Request Borrow → Meet & Exchange → Return & Rate',
         bottlenecks: [
-          'Discovery friction — solved with radius filters ("Terdekat", "Terbaru") and clean cover-first browsing cards.',
+          'Discovery friction — solved with radius filters ("Terdekat", "Terbaru"), interactive ArcGIS maps, and clean cover-first browsing cards.',
         ],
       },
       principles: [
@@ -595,12 +1086,12 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
     architecture: {
-      headline: 'Research-driven IA from interview questions to high-fidelity mobile flows.',
-      description: 'Every screen traces directly back to the 7 core interview questions and 3 quantified pain points.',
+      headline: 'Research-driven UX implemented in MVVM Kotlin + Jetpack Compose + Firebase.',
+      description: 'Every screen traces directly back to the 7 core interview questions and 3 quantified pain points, powered by Hilt DI, Firebase backend, Cloudinary media hosting, and ArcGIS Maps.',
       steps: [
-        { step: '01', title: 'Qualitative Interviews', detail: 'Conducted reader interviews on physical vs. e-book habits, budgets, and lending friction.' },
-        { step: '02', title: 'Data Synthesis', detail: 'Combined interview insights with SIPSN KLHK waste statistics and literacy affordability metrics.' },
-        { step: '03', title: 'Mobile UI & Prototype', detail: 'Designed Home discovery, local shelf browsing, and personal library management.' },
+        { step: '01', title: 'Qualitative Interviews & Data Synthesis', detail: 'Combined reader interviews with SIPSN KLHK waste statistics and literacy affordability metrics.' },
+        { step: '02', title: 'Mobile UI & Prototype', detail: 'Designed Home discovery, local shelf browsing, and personal library management in Figma.' },
+        { step: '03', title: 'Native Android Engineering', detail: 'Built MVVM Kotlin + Jetpack Compose app with Hilt DI, Firebase auth/database, Cloudinary covers, and ArcGIS Maps.' },
       ],
     },
     gallery: [
@@ -611,7 +1102,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     outcome: {
       delivered: [
-        'Produced a complete end-to-end UX research & mobile UI case study grounded in Indonesian reader data.',
+        'Produced a complete end-to-end UX research case study and shipped the native Kotlin/Jetpack Compose Android app.',
       ],
       remains: [
         'Validating deposit/trust-score mechanics with a local Banyumas university book club pilot.',
@@ -635,6 +1126,7 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: '#38bdf8',
     summary:
       'Reimagining smart home control from sterile toggle lists into a living 3D isometric floorplan where every air purifier, AC unit, robot vacuum, and speaker sits exactly where it lives in your home.',
+    links: [],
     stack: ['Figma', 'Spatial UI', 'Isometric 3D Art Direction', 'IoT Interaction Design'],
     metrics: [
       { value: '1:1 Map', label: 'Spatial Floorplan Replaces Toggle Lists' },
@@ -707,6 +1199,7 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: '#9333ea',
     summary:
       'Led 6 UI/UX staff at Catalyst Unsoed to design the community web presence and deliver 15 hands-on UI/UX workshops for 50+ university members covering Figma systems, UX research, wireframing, and competition readiness.',
+    links: [],
     stack: ['Figma', 'Web Design', 'Design Leadership', 'Curriculum Design', 'Community Systems'],
     metrics: [
       { value: '50+', label: 'Active Members Mentored' },

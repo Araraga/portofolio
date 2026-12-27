@@ -9,6 +9,10 @@ import {
   Box,
   CheckCircle2,
   Compass,
+  ExternalLink,
+  FileText,
+  Github,
+  Globe,
   Image as ImageIcon,
   Lightbulb,
   Move3D,
@@ -130,6 +134,45 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
                   ))}
                 </div>
               </div>
+
+              {/* External Links / Repositories */}
+              {project.links && project.links.length > 0 && (
+                <div className="space-y-2.5 border-t border-white/10 pt-5">
+                  <div className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-white/45">
+                    Links &amp; Repositories
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    {project.links.map((lnk, idx) => {
+                      const inferredType =
+                        lnk.type ??
+                        (lnk.url.includes('github.com') ? 'github' : 'live');
+                      const Icon =
+                        inferredType === 'github'
+                          ? Github
+                          : inferredType === 'docs'
+                            ? FileText
+                            : inferredType === 'live' || inferredType === 'demo'
+                              ? Globe
+                              : ExternalLink;
+                      return (
+                        <a
+                          key={`${lnk.url}-${idx}`}
+                          href={lnk.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 hover:border-white/25 transition text-xs sm:text-sm font-medium text-[#f4f2ec]"
+                        >
+                          <span className="inline-flex items-center gap-2.5 min-w-0">
+                            <Icon className="w-4 h-4 text-[#d9461f] shrink-0" />
+                            <span className="truncate">{lnk.label}</span>
+                          </span>
+                          <ArrowUpRight className="w-4 h-4 text-white/45 group-hover:text-[#f4f2ec] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0" />
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </aside>
 
             {/* ========================================================= */}
