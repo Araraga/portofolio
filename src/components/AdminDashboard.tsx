@@ -1461,7 +1461,7 @@ export function AdminDashboard({
                 />
               </div>
               <div>
-                <label className={labelCls}>Highlights (4 Stat Cards)</label>
+                <label className={labelCls}>Highlights (Stat Cards)</label>
                 <div className="grid grid-cols-2 gap-2.5">
                   {content.profile.highlights.map((h, i) => (
                     <div key={i} className="p-2.5 rounded-lg bg-black/30 border border-white/10 space-y-1.5">
@@ -1492,6 +1492,130 @@ export function AdminDashboard({
                     </div>
                   ))}
                 </div>
+              </div>
+            </section>
+
+            {/* Education & Certifications (including Unsoed GPA) */}
+            <section className="lg:col-span-2 rounded-2xl bg-[#131317] border border-white/10 p-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-bold text-base">
+                  Education &amp; Certifications ({content.profile.education.length})
+                </h2>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setContent({
+                      ...content,
+                      profile: {
+                        ...content.profile,
+                        education: [
+                          ...content.profile.education,
+                          {
+                            school: 'Institution Name',
+                            degree: 'Degree / Program',
+                            period: '2026',
+                            detail: 'GPA / Certifications',
+                          },
+                        ],
+                      },
+                    })
+                  }
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/[0.08] hover:bg-white/15 text-xs font-semibold cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" /> Tambah Education
+                </button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {content.profile.education.map((edu, eIdx) => (
+                  <div
+                    key={eIdx}
+                    className="p-4 rounded-xl bg-black/30 border border-white/10 space-y-3"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-white/60">
+                        Education #{eIdx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setContent({
+                            ...content,
+                            profile: {
+                              ...content.profile,
+                              education: content.profile.education.filter((_, i) => i !== eIdx),
+                            },
+                          })
+                        }
+                        className="p-1.5 rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500/30 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div>
+                        <label className={labelCls}>School / University</label>
+                        <input
+                          className={inputCls}
+                          value={edu.school}
+                          onChange={(e) => {
+                            const next = [...content.profile.education];
+                            next[eIdx] = { ...next[eIdx], school: e.target.value };
+                            setContent({
+                              ...content,
+                              profile: { ...content.profile, education: next },
+                            });
+                          }}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Period</label>
+                        <input
+                          className={inputCls}
+                          value={edu.period}
+                          onChange={(e) => {
+                            const next = [...content.profile.education];
+                            next[eIdx] = { ...next[eIdx], period: e.target.value };
+                            setContent({
+                              ...content,
+                              profile: { ...content.profile, education: next },
+                            });
+                          }}
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className={labelCls}>Degree / Major</label>
+                      <input
+                        className={inputCls}
+                        value={edu.degree}
+                        onChange={(e) => {
+                          const next = [...content.profile.education];
+                          next[eIdx] = { ...next[eIdx], degree: e.target.value };
+                          setContent({
+                            ...content,
+                            profile: { ...content.profile, education: next },
+                          });
+                        }}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelCls}>Detail (GPA / Certifications)</label>
+                      <input
+                        className={inputCls}
+                        value={edu.detail}
+                        placeholder="e.g. GPA: 3.75 / 4.00"
+                        onChange={(e) => {
+                          const next = [...content.profile.education];
+                          next[eIdx] = { ...next[eIdx], detail: e.target.value };
+                          setContent({
+                            ...content,
+                            profile: { ...content.profile, education: next },
+                          });
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
             </section>
           </div>
