@@ -1,0 +1,1346 @@
+﻿{
+    "profile":  {
+                    "firstName":  "arga",
+                    "lastName":  "aryanta",
+                    "fullName":  "Arga Aryanta Indrafata",
+                    "shortName":  "Arga Aryanta",
+                    "monogram":  "AA",
+                    "location":  "Purwokerto, Indonesia",
+                    "timezone":  "Asia/Jakarta",
+                    "cityLabel":  "Purwokerto",
+                    "email":  "argaaryanta920@gmail.com",
+                    "phone":  "+62 813 9179 5829",
+                    "whatsappUrl":  "https://wa.me/6281391795829",
+                    "linkedin":  "https://www.linkedin.com/in/argaaryanta",
+                    "github":  "https://github.com/argaaryanta",
+                    "cvUrl":  "/cv/CV_Arga_2026.pdf",
+                    "portraitUrl":  "/images/arga-portrait.jpg",
+                    "availability":  "Available for work \u0026 collaborations",
+                    "roles":  [
+                                  "IoT \u0026 Full-Stack Engineer",
+                                  "UI/UX Designer"
+                              ],
+                    "bioShort":  "Final-year Informatics Engineering undergraduate at Universitas Jenderal Soedirman bridging embedded IoT hardware, full-stack web \u0026 mobile systems, and human-centered UI/UX design.",
+                    "bioExtended":  "I build end-to-end products that live in both the physical and digital world â€” from designing 3D-printed enclosures and writing FreeRTOS firmware on ESP32, to architecting resilient backend APIs, interactive 3D web experiences, and research-backed interfaces. Founder \u0026 CTO of IoTernak with IDR 30M+ in competitive funding and real field deployments across Central Java.",
+                    "highlights":  [
+                                       {
+                                           "value":  "IDR 30M+",
+                                           "label":  "Startup \u0026 Grant Funding"
+                                       },
+                                       {
+                                           "value":  "14+",
+                                           "label":  "Deployed IoT Hardware Units"
+                                       },
+                                       {
+                                           "value":  "9+",
+                                           "label":  "National Awards \u0026 Honors"
+                                       }
+                                   ],
+                    "experiences":  [
+                                        {
+                                            "role":  "Founder \u0026 Chief Technology Officer (CTO)",
+                                            "org":  "IoTernak",
+                                            "period":  "Feb 2025 â€“ Sep 2026",
+                                            "location":  "Purwokerto",
+                                            "points":  [
+                                                           "Secured IDR 30M+ in competitive funding and grants across national startup programs (PKM, P2MW, Pertamuda, Business Venture Competition).",
+                                                           "Commercialized and sold 7 IoT devices (5 ioPeka \u0026 2 ioPakan units) to poultry farms across Banyumas.",
+                                                           "Directed hardware architecture, 3 field-tested FreeRTOS firmware iterations, Flutter mobile control app, and Express.js/PostgreSQL backend."
+                                                       ]
+                                        },
+                                        {
+                                            "role":  "IT Specialist",
+                                            "org":  "Toko Pinjam",
+                                            "period":  "Sep 2025 â€“ Present",
+                                            "location":  "Purwokerto",
+                                            "points":  [
+                                                           "Co-engineered the full-stack rental platform and admin dashboard for tokopinjam.com (Laravel, Livewire, Alpine.js, Trix, Spatie).",
+                                                           "Supports 200+ completed rental transactions and 70+ active community members."
+                                                       ]
+                                        },
+                                        {
+                                            "role":  "IoT Engineer",
+                                            "org":  "PT Sarva Mawa Tara",
+                                            "period":  "Jun 2026 â€“ Aug 2026",
+                                            "location":  "Central Java",
+                                            "points":  [
+                                                           "Designed, assembled, programmed (WT32-ETH01, FreeRTOS), and deployed 7 multi-sensor IoT automation units across melon greenhouses.",
+                                                           "Integrated pH, TDS, BME680, water flow, and water temperature telemetry with rigorous field QA diagnostics."
+                                                       ]
+                                        },
+                                        {
+                                            "role":  "Microcontroller Systems Practicum Assistant",
+                                            "org":  "Universitas Jenderal Soedirman",
+                                            "period":  "Feb 2026 â€“ Jul 2026",
+                                            "location":  "Purwokerto",
+                                            "points":  [
+                                                           "Instructed and mentored 34 undergraduate students across 10 lab sessions covering GPIO, Communication Protocols, ADC/DAC, and RTOS."
+                                                       ]
+                                        },
+                                        {
+                                            "role":  "Network Technician Intern",
+                                            "org":  "TPID UIN Prof. KH. Saifuddin Zuhri",
+                                            "period":  "Dec 2020 â€“ Apr 2021",
+                                            "location":  "Purwokerto",
+                                            "points":  [
+                                                           "Installed, configured, and tested LAN infrastructure with 6 access points for the new FEB building."
+                                                       ]
+                                        }
+                                    ],
+                    "organizations":  [
+                                          {
+                                              "role":  "Head of UI/UX",
+                                              "org":  "Catalyst Unsoed",
+                                              "period":  "Feb 2026 â€“ Dec 2026",
+                                              "summary":  "Led 6 staff to deliver 15 UI/UX learning sessions for 50+ members and facilitated national design competitions."
+                                          },
+                                          {
+                                              "role":  "Head of Graphic Design",
+                                              "org":  "HRD Gen Z",
+                                              "period":  "May 2025 â€“ Aug 2025",
+                                              "summary":  "Directed 8 staff producing 100+ visual assets across Instagram, TikTok, LinkedIn, and Medium."
+                                          },
+                                          {
+                                              "role":  "Staff of Infographics Directorate",
+                                              "org":  "BEM Universitas Jenderal Soedirman",
+                                              "period":  "Feb 2024 â€“ Dec 2024",
+                                              "summary":  "Produced 40+ data-driven visual assets; awarded Staff of the Month."
+                                          },
+                                          {
+                                              "role":  "Programmer Division Intern (KRAI)",
+                                              "org":  "Soedirman Robotic Club",
+                                              "period":  "Aug 2023 â€“ Nov 2023",
+                                              "summary":  "Programmed an omnidirectional robot in C++ across cross-functional mechanical \u0026 electrical teams."
+                                          }
+                                      ],
+                    "education":  [
+                                      {
+                                          "school":  "Universitas Jenderal Soedirman",
+                                          "degree":  "B.Sc. in Informatics Engineering",
+                                          "period":  "2023 â€“ Present",
+                                          "detail":  "GPA: 3.55 / 4.00"
+                                      },
+                                      {
+                                          "school":  "SMK Telkom Purwokerto",
+                                          "degree":  "Computer and Network Engineering",
+                                          "period":  "2019 â€“ 2022",
+                                          "detail":  "CCNAv7 SRWE, Cisco Cybersecurity, NDG Linux Essentials, PCAP Python"
+                                      }
+                                  ],
+                    "awards":  [
+                                   {
+                                       "title":  "Top 30 Energy \u0026 Sustainability Startup (ESS) PERTAMUDA",
+                                       "org":  "Pertamina",
+                                       "year":  "2026"
+                                   },
+                                   {
+                                       "title":  "1st Place, Business Venture Competition",
+                                       "org":  "Universitas Trunojoyo",
+                                       "year":  "2026"
+                                   },
+                                   {
+                                       "title":  "P2MW 2026 Funding Awardee",
+                                       "org":  "Kemdiktisaintek",
+                                       "year":  "2026"
+                                   },
+                                   {
+                                       "title":  "PKM 2025 Funding Awardee",
+                                       "org":  "Kemdiktisaintek",
+                                       "year":  "2025"
+                                   },
+                                   {
+                                       "title":  "2nd Place, UX Design FESMARO 2025",
+                                       "org":  "Universitas Negeri Malang",
+                                       "year":  "2025"
+                                   },
+                                   {
+                                       "title":  "Grand Champion, Gelora PKM Teknik",
+                                       "org":  "BEM Fakultas Teknik Unsoed",
+                                       "year":  "2024"
+                                   },
+                                   {
+                                       "title":  "Best Interface Design, Web Programming Practicum",
+                                       "org":  "Informatika Unsoed",
+                                       "year":  "2024"
+                                   }
+                               ]
+                },
+    "homeCopy":  {
+                     "roleLine1":  "iot \u0026 full-stack developer",
+                     "roleLine2":  "product designer",
+                     "manifestoText":  "Good hardware. Thoughtful code. One connected system.",
+                     "journeyBeat1":  "My journey",
+                     "journeyBeat2Top":  "A foundation",
+                     "journeyBeat2Bottom":  "in hardware.",
+                     "journeyBeat3Top":  "A craft",
+                     "journeyBeat3Bottom":  "in software \u0026 design.",
+                     "bridgeBeat1":  "Today,",
+                     "bridgeBeat2":  "I bridge",
+                     "bridgeBeat3":  "the two.",
+                     "ctaPreTitle":  "What\u0027s next?",
+                     "ctaTitle":  "Let\u0027s make it happen."
+                 },
+    "toolkitGroups":  [
+                          {
+                              "id":  "iot",
+                              "label":  "IoT \u0026 Embedded",
+                              "eyebrow":  "01 / HARDWARE \u0026 FIRMWARE",
+                              "description":  "From breadboard schematics and 3D-printed enclosures to deterministic FreeRTOS firmware in the field.",
+                              "cards":  [
+                                            {
+                                                "name":  "ESP32 / C3",
+                                                "tag":  "Microcontroller",
+                                                "glow":  "#22c55e",
+                                                "shortCode":  "MCU"
+                                            },
+                                            {
+                                                "name":  "FreeRTOS",
+                                                "tag":  "Real-Time OS",
+                                                "glow":  "#14b8a6",
+                                                "shortCode":  "RT"
+                                            },
+                                            {
+                                                "name":  "LoRa \u0026 GPS",
+                                                "tag":  "Off-Grid RF",
+                                                "glow":  "#f97316",
+                                                "shortCode":  "RF"
+                                            },
+                                            {
+                                                "name":  "MQTT / MQTTS",
+                                                "tag":  "Telemetry",
+                                                "glow":  "#a855f7",
+                                                "shortCode":  "MQ"
+                                            },
+                                            {
+                                                "name":  "C / C++",
+                                                "tag":  "Firmware",
+                                                "glow":  "#3b82f6",
+                                                "shortCode":  "C++"
+                                            },
+                                            {
+                                                "name":  "CAD \u0026 3D Print",
+                                                "tag":  "Enclosure",
+                                                "glow":  "#eab308",
+                                                "shortCode":  "3D"
+                                            }
+                                        ]
+                          },
+                          {
+                              "id":  "fullstack",
+                              "label":  "Full-Stack Web \u0026 Mobile",
+                              "eyebrow":  "02 / SYSTEMS \u0026 INTERFACES",
+                              "description":  "Type-safe web apps, real-time 3D viewports, cross-platform mobile controls, and hardened APIs.",
+                              "cards":  [
+                                            {
+                                                "name":  "Next.js 15",
+                                                "tag":  "React Framework",
+                                                "glow":  "#ffffff",
+                                                "shortCode":  "NX"
+                                            },
+                                            {
+                                                "name":  "TypeScript",
+                                                "tag":  "Language",
+                                                "glow":  "#3b82f6",
+                                                "shortCode":  "TS"
+                                            },
+                                            {
+                                                "name":  "Three.js",
+                                                "tag":  "WebGL \u0026 CAD",
+                                                "glow":  "#f97316",
+                                                "shortCode":  "GL"
+                                            },
+                                            {
+                                                "name":  "Flutter",
+                                                "tag":  "Mobile App",
+                                                "glow":  "#38bdf8",
+                                                "shortCode":  "FL"
+                                            },
+                                            {
+                                                "name":  "Node \u0026 Express",
+                                                "tag":  "Backend API",
+                                                "glow":  "#22c55e",
+                                                "shortCode":  "JS"
+                                            },
+                                            {
+                                                "name":  "Laravel",
+                                                "tag":  "Full-Stack PHP",
+                                                "glow":  "#ef4444",
+                                                "shortCode":  "LV"
+                                            }
+                                        ]
+                          },
+                          {
+                              "id":  "design",
+                              "label":  "UI/UX \u0026 Visual Craft",
+                              "eyebrow":  "03 / RESEARCH TO PROTOTYPE",
+                              "description":  "Empathy mapping, journey architecture, interactive design systems, and tactile editorial direction.",
+                              "cards":  [
+                                            {
+                                                "name":  "Figma",
+                                                "tag":  "Design Systems",
+                                                "glow":  "#ec4899",
+                                                "shortCode":  "FG"
+                                            },
+                                            {
+                                                "name":  "User Research",
+                                                "tag":  "Empathy \u0026 Flow",
+                                                "glow":  "#f59e0b",
+                                                "shortCode":  "UX"
+                                            },
+                                            {
+                                                "name":  "Prototyping",
+                                                "tag":  "Micro-Motion",
+                                                "glow":  "#8b5cf6",
+                                                "shortCode":  "PR"
+                                            },
+                                            {
+                                                "name":  "Photoshop",
+                                                "tag":  "Visual Craft",
+                                                "glow":  "#38bdf8",
+                                                "shortCode":  "PS"
+                                            },
+                                            {
+                                                "name":  "Design Ops",
+                                                "tag":  "Mentoring 50+",
+                                                "glow":  "#22c55e",
+                                                "shortCode":  "DO"
+                                            }
+                                        ]
+                          }
+                      ],
+    "projects":  [
+                     {
+                         "slug":  "iopakan-ioternak",
+                         "title":  "ioPakan \u0026 IoTernak",
+                         "shortTitle":  "ioPakan",
+                         "subtitle":  "Smart Automated Poultry Feeder \u0026 AI-Assisted Farm Ecosystem",
+                         "year":  "2025â€“2026",
+                         "role":  "Founder, CTO \u0026 Product Designer",
+                         "organization":  "IoTernak",
+                         "period":  "Feb 2025 â€“ Sep 2026",
+                         "status":  "Deployed",
+                         "category":  "IoT \u0026 Hardware",
+                         "featured":  true,
+                         "has3DModel":  "iopakan",
+                         "coverImage":  "/images/projects/iopakan/cover.png",
+                         "accentColor":  "#16a34a",
+                         "summary":  "An all-in-one agri-tech hardware and software ecosystem pairing the 3D-engineered ioPakan automated feeder (ESP32, NEMA 23, TB6600, FreeRTOS) with a Flutter control app, MQTTS telemetry, and Groq AI coop advisor â€” commercialized across poultry farms in Banyumas.",
+                         "stack":  [
+                                       "ESP32",
+                                       "FreeRTOS",
+                                       "NEMA 23 + TB6600",
+                                       "Flutter (BLoC)",
+                                       "Node.js / Express",
+                                       "PostgreSQL",
+                                       "HiveMQ MQTTS",
+                                       "Groq AI SDK"
+                                   ],
+                         "metrics":  [
+                                         {
+                                             "value":  "IDR 30M+",
+                                             "label":  "Competitive Grants \u0026 Venture Funding"
+                                         },
+                                         {
+                                             "value":  "7 Units",
+                                             "label":  "Commercialized \u0026 Sold in Banyumas"
+                                         },
+                                         {
+                                             "value":  "3 Iter.",
+                                             "label":  "Field-Tested FreeRTOS Firmware Revisions"
+                                         },
+                                         {
+                                             "value":  "Top 30",
+                                             "label":  "Pertamuda Energy \u0026 Sustainability"
+                                         }
+                                     ],
+                         "background":  {
+                                            "headline":  "Manual feeding wastes feed, breaks schedules, and blinds smallholders to coop health.",
+                                            "narrative":  "Small-to-medium poultry farmers in Banyumas rely on manual bucket feeding multiple times a day. Inconsistent portions lead to poor Feed Conversion Ratio (FCR), uneven flock growth, and ammonia buildup that goes unnoticed until mortality spikes.",
+                                            "contextPoints":  [
+                                                                  "Farmers juggle feeding, coop sanitation, and record-keeping manually without centralized telemetry.",
+                                                                  "Off-the-shelf industrial feeders cost tens of millions of rupiah and are too rigid for smallholder coops.",
+                                                                  "Existing IoT dashboards felt overly technical for daily farm operators checking status on mid-range smartphones."
+                                                              ]
+                                        },
+                         "brainstorm":  {
+                                            "empathy":  {
+                                                            "mindset":  "Farmers want dependable automation that feels like an intuitive farm companion â€” not a complicated engineering console.",
+                                                            "painPoints":  [
+                                                                               "Feed jamming inside narrow hoppers during humid mornings.",
+                                                                               "Fear of missed feeding cycles when Wi-Fi drops in rural coops.",
+                                                                               "Zero visibility into daily feed cost, flock age, and coop air quality in one place."
+                                                                           ]
+                                                        },
+                                            "journey":  {
+                                                            "flow":  "Pair Device â†’ Set Daily Feeding Slots â†’ Monitor Coop Health â†’ Ask AI Advisor â†’ Track Farm Finance",
+                                                            "bottlenecks":  [
+                                                                                "Complex Wi-Fi provisioning for non-technical users â€” solved via OTP WhatsApp (Fonnte) + one-tap device binding.",
+                                                                                "Need for offline resilience â€” solved with local FreeRTOS schedule execution synced via node-cron \u0026 HiveMQ.",
+                                                                                "Visualizing live coop state quickly â€” solved with an interactive isometric coop card inside the Flutter home screen."
+                                                                            ]
+                                                        },
+                                            "principles":  [
+                                                               {
+                                                                   "title":  "Anti-Jam Mechanical Precision",
+                                                                   "desc":  "High-torque NEMA 23 stepper paired with TB6600 driver and custom 3D-printed conical hopper + ribbed dispersion base."
+                                                               },
+                                                               {
+                                                                   "title":  "Tactile, Friendly Mobile UX",
+                                                                   "desc":  "Warm farm-first visual hierarchy in Flutter (BLoC) with instant feeding triggers, weather sync (Open-Meteo), and WhatsApp OTP."
+                                                               },
+                                                               {
+                                                                   "title":  "Actionable AI Diagnostics",
+                                                                   "desc":  "Groq-powered assistant receives real-time temperature, humidity, ammonia, and flock-day context before answering."
+                                                               }
+                                                           ]
+                                        },
+                         "architecture":  {
+                                              "headline":  "End-to-end hardware, MQTTS telemetry, and decoupled Express backend.",
+                                              "description":  "Every ioPakan unit runs deterministic FreeRTOS tasks separating stepper motor actuation, sensor polling, and MQTTS heartbeat recovery so feeding never stalls even under flaky rural connectivity.",
+                                              "steps":  [
+                                                            {
+                                                                "step":  "01",
+                                                                "title":  "Hardware \u0026 Enclosure",
+                                                                "detail":  "Custom CAD multi-part hopper, conical pyramid baffle, NEMA 23 bracket, and detachable legs printed for quick coop maintenance."
+                                                            },
+                                                            {
+                                                                "step":  "02",
+                                                                "title":  "Firmware \u0026 MQTTS",
+                                                                "detail":  "ESP32 running FreeRTOS communicating over encrypted HiveMQ MQTTS with automatic reconnect and local schedule fallback."
+                                                            },
+                                                            {
+                                                                "step":  "03",
+                                                                "title":  "Decoupled Backend",
+                                                                "detail":  "Express.js + PostgreSQL + node-cron scheduler, bcrypt auth, Fonnte WhatsApp OTP, and Groq LLM context injection."
+                                                            },
+                                                            {
+                                                                "step":  "04",
+                                                                "title":  "Flutter Control App",
+                                                                "detail":  "BLoC state management with interactive coop dashboard, feed scheduling, health logs, and financial tracking."
+                                                            }
+                                                        ]
+                                          },
+                         "gallery":  [
+                                         {
+                                             "src":  "/images/projects/iopakan/cover.png",
+                                             "caption":  "IoTernak App hero paired with the green ioPakan hopper geometry",
+                                             "tag":  "Product Hero"
+                                         },
+                                         {
+                                             "src":  "/images/projects/iopakan/overview.png",
+                                             "caption":  "Hardware \u0026 mobile app companion overview in field context",
+                                             "tag":  "Ecosystem"
+                                         },
+                                         {
+                                             "src":  "/images/projects/iopakan/flowchart.png",
+                                             "caption":  "Full mobile \u0026 web application flowchart from OTP onboarding to AI assistant",
+                                             "tag":  "System Flow"
+                                         },
+                                         {
+                                             "src":  "/images/projects/iopakan/stack.png",
+                                             "caption":  "Flutter BLoC, Express.js, PostgreSQL, HiveMQ MQTTS, Groq \u0026 Fonnte architecture",
+                                             "tag":  "Architecture"
+                                         }
+                                     ],
+                         "outcome":  {
+                                         "delivered":  [
+                                                           "Commercialized and sold 7 hardware units (5 ioPeka air monitors \u0026 2 ioPakan feeders) to real farms in Banyumas.",
+                                                           "Won IDR 30M+ in national grants \u0026 competitions (PKM 2025, P2MW 2026, 1st Place Business Venture, Top 30 Pertamuda).",
+                                                           "Validated 3 iterative firmware releases under continuous humid farm operation."
+                                                       ],
+                                         "remains":  [
+                                                         "Transitioning 3D-printed enclosure panels to injection-molded weatherproof shells for 100+ unit scaling.",
+                                                         "Adding solar + LiFePO4 battery backup pack for fully off-grid remote coops."
+                                                     ]
+                                     }
+                     },
+                     {
+                         "slug":  "nodus",
+                         "title":  "Nodus",
+                         "shortTitle":  "Nodus",
+                         "subtitle":  "Off-Grid LoRa/GPS Mountain Hiker Safety \u0026 Basecamp Telemetry Ecosystem",
+                         "year":  "2026",
+                         "role":  "IoT Hardware Engineer \u0026 Product Designer",
+                         "organization":  "CV Jenderal Solusi Digital",
+                         "period":  "Jun 2026 â€“ Present",
+                         "status":  "Field-Tested",
+                         "category":  "IoT \u0026 Hardware",
+                         "featured":  true,
+                         "has3DModel":  "nodus",
+                         "coverImage":  "/images/projects/nodus/cover.png",
+                         "accentColor":  "#22c55e",
+                         "summary":  "A rugged clip-on LoRa/GPS hiker tracker (Ã˜ 110Ã—44mm, ESP32-C3 Super Mini, LoRa E220-900T, GPS NEO-6M) paired with a multi-slot Basecamp Charging Station and React telemetry app â€” field-tested on Mt. Prau (2,565 MDPL) via Patakbanteng.",
+                         "stack":  [
+                                       "ESP32-C3 Super Mini",
+                                       "LoRa E220-900T",
+                                       "GPS NEO-6M",
+                                       "FreeRTOS",
+                                       "React Native / Web",
+                                       "PostgreSQL",
+                                       "MQTT",
+                                       "CAD (Ã˜110Ã—44mm)"
+                                   ],
+                         "metrics":  [
+                                         {
+                                             "value":  "130",
+                                             "label":  "Reported Missing Hikers (2015â€“2019)"
+                                         },
+                                         {
+                                             "value":  "52%",
+                                             "label":  "Fatalities Recorded in Blind Spots"
+                                         },
+                                         {
+                                             "value":  "Rp25.9B",
+                                             "label":  "Annual Mountain Revenue Yet Zero Off-Grid Tracking"
+                                         },
+                                         {
+                                             "value":  "6.81 km",
+                                             "label":  "Live Telemetry Logged at Mt. Prau (2,565 MDPL)"
+                                         }
+                                     ],
+                         "background":  {
+                                            "headline":  "The problem wasn\u0027t just the terrain. It was the blind spot.",
+                                            "narrative":  "Indonesian mountains generate billions in tourism revenue every year, yet once hikers pass cellular coverage, rangers and families lose all visibility. During emergencies, rescue teams search blindly without coordinates while every minute counts.",
+                                            "contextPoints":  [
+                                                                  "Conducted direct field interviews and observation at Mt. Prau Basecamp Patakbanteng.",
+                                                                  "29% missing incident rate with 52% recorded fatalities when hikers stray off trail in fog or hypothermia.",
+                                                                  "Rangers needed instant zero-config handover at registration desks; hikers needed a rugged clip-on unit with an unmistakable SOS trigger."
+                                                              ]
+                                        },
+                         "brainstorm":  {
+                                            "empathy":  {
+                                                            "mindset":  "Hikers fear getting lost offline without a way to signal help; rangers feel intense pressure rescuing without coordinates.",
+                                                            "painPoints":  [
+                                                                               "Zero cellular signal past mid-elevation and rapid phone battery drain in cold mountain air.",
+                                                                               "Bulky tracking gear that gets shoved inside backpacks instead of worn accessibly.",
+                                                                               "Complex interfaces that become unusable during panic, rain, or shivering hands."
+                                                                           ]
+                                                        },
+                                            "journey":  {
+                                                            "flow":  "1. Charge at Basecamp Dock â†’ 2. Hand \u0026 Share 5-Digit Nodus ID â†’ 3. Clip to Backpack â†’ 4. Live Family \u0026 Ranger Monitor",
+                                                            "bottlenecks":  [
+                                                                                "Manual registration queues at basecamp â€” solved with a 5-digit Nodus ID that families can enter instantly in the mobile app.",
+                                                                                "Accidental SOS false alarms â€” solved mechanically with a hinged safety lid lock guarding the recessed red SOS button.",
+                                                                                "Unreturned rental units â€” solved with a visual Basecamp Station rack showing charged/deployed slots at a glance."
+                                                                            ]
+                                                        },
+                                            "principles":  [
+                                                               {
+                                                                   "title":  "Zero-Setup Clip-On Ergonomics",
+                                                                   "desc":  "Compact Ã˜110Ã—44mm ribbed weatherproof puck with integrated carabiner loop â€” clip onto a strap and hike."
+                                                               },
+                                                               {
+                                                                   "title":  "Protected Mechanical SOS",
+                                                                   "desc":  "Physical hinged cover prevents accidental presses inside crowds while staying easy to flip open with gloves."
+                                                               },
+                                                               {
+                                                                   "title":  "Peace of Mind for Families",
+                                                                   "desc":  "Hikers simply text their 5-digit code (e.g. \"76871\") before ascending so family members can follow live elevation \u0026 trail pins."
+                                                               }
+                                                           ]
+                                        },
+                         "architecture":  {
+                                              "headline":  "Compact internal stackup engineered for long-range LoRa link budget.",
+                                              "description":  "Every millimeter inside the 110mm shell is partitioned to isolate GPS ceramic antenna reception, LoRa E220-900T RF transmission, UPS 18650 battery retention, and the ESP32-C3 Super Mini controller.",
+                                              "steps":  [
+                                                            {
+                                                                "step":  "01",
+                                                                "title":  "Exploded Hardware Stack",
+                                                                "detail":  "LoRa E220-900T transceiver, GPS NEO-6M, ESP32-C3 Super Mini, UPS 18650 battery bay, and tactile SOS button module."
+                                                            },
+                                                            {
+                                                                "step":  "02",
+                                                                "title":  "Off-Grid LoRa Packet Protocol",
+                                                                "detail":  "Periodic latitude, longitude, elevation, battery, and SOS priority packets transmitted to basecamp receiver without GSM."
+                                                            },
+                                                            {
+                                                                "step":  "03",
+                                                                "title":  "Mt. Prau Field Validation",
+                                                                "detail":  "Tested across 6.813 km ascent/descent (2,096 m â€“ 2,564.5 m, +479.9 m gain, 8h 17m continuous logging)."
+                                                            },
+                                                            {
+                                                                "step":  "04",
+                                                                "title":  "Basecamp \u0026 Family App",
+                                                                "detail":  "Real-time elevation profile, active expedition count, trail density heatmap, and instant SOS alerts."
+                                                            }
+                                                        ]
+                                          },
+                         "gallery":  [
+                                         {
+                                             "src":  "/images/projects/nodus/problem.png",
+                                             "caption":  "Field research at Mt. Prau Basecamp Patakbanteng, Empathy Mapping \u0026 Journey Mapping",
+                                             "tag":  "Research \u0026 Brainstorm"
+                                         },
+                                         {
+                                             "src":  "/images/projects/nodus/ecosystem.png",
+                                             "caption":  "4-step operational flow: Charge, Hand, Attach, Monitor",
+                                             "tag":  "User Journey"
+                                         },
+                                         {
+                                             "src":  "/images/projects/nodus/exploded.png",
+                                             "caption":  "Exploded CAD internal assembly: LoRa E220-900T, UPS 18650, ESP32-C3, GPS NEO-6M",
+                                             "tag":  "Hardware CAD"
+                                         },
+                                         {
+                                             "src":  "/images/projects/nodus/blueprint.png",
+                                             "caption":  "Rev. 4 technical drawing (Ã˜110Ã—44mm), backpack clip ergonomics \u0026 Basecamp Station prototype",
+                                             "tag":  "Engineering Blueprint"
+                                         },
+                                         {
+                                             "src":  "/images/projects/nodus/fieldtest.png",
+                                             "caption":  "Live field test at Mt. Prau via Patakbanteng â€” 6.813 km logged up to 2,564.5 m",
+                                             "tag":  "Field Validation"
+                                         },
+                                         {
+                                             "src":  "/images/projects/nodus/mobile.png",
+                                             "caption":  "Nodus Mobile App for families and rangers using 5-digit Nodus tracker IDs",
+                                             "tag":  "Mobile Experience"
+                                         }
+                                     ],
+                         "outcome":  {
+                                         "delivered":  [
+                                                           "Completed 4 CAD hardware revisions and full 3D-printed PETG field prototypes.",
+                                                           "Successfully logged 8 hours 17 minutes of continuous GPS/LoRa telemetry across Mt. Prau (2,565 MDPL).",
+                                                           "Built end-to-end Basecamp Web Dashboard + React Mobile companion app."
+                                                       ],
+                                         "remains":  [
+                                                         "Multi-hop LoRa relay repeater nodes for deep valley shadow zones.",
+                                                         "IP67 silicone O-ring gasket molding for monsoon-grade waterproofing."
+                                                     ]
+                                     }
+                     },
+                     {
+                         "slug":  "sarva-melon-iot",
+                         "title":  "Sarva Melon IoT",
+                         "shortTitle":  "Sarva IoT",
+                         "subtitle":  "Industrial Multi-Sensor Fertigation \u0026 Greenhouse Automation",
+                         "year":  "2026",
+                         "role":  "IoT Engineer",
+                         "organization":  "PT Sarva Mawa Tara",
+                         "period":  "Jun 2026 â€“ Aug 2026",
+                         "status":  "Deployed",
+                         "category":  "IoT \u0026 Hardware",
+                         "featured":  true,
+                         "has3DModel":  null,
+                         "coverImage":  "/images/projects/sarva/cover.png",
+                         "accentColor":  "#0ea5e9",
+                         "summary":  "Designed, wired, programmed (WT32-ETH01, FreeRTOS), and deployed 7 industrial multi-sensor IoT automation panels monitoring pH, TDS, BME680 microclimate, water temperature, and flow rate across commercial melon greenhouses in Central Java.",
+                         "stack":  [
+                                       "WT32-ETH01",
+                                       "FreeRTOS",
+                                       "pH \u0026 TDS Probes",
+                                       "BME680",
+                                       "Water Flow Sensor",
+                                       "Relay Automation",
+                                       "Ethernet / HTTP"
+                                   ],
+                         "metrics":  [
+                                         {
+                                             "value":  "7 Units",
+                                             "label":  "Deployed in Live Melon Greenhouses"
+                                         },
+                                         {
+                                             "value":  "5 Sensors",
+                                             "label":  "pH, TDS, BME680, Water Temp \u0026 Flow"
+                                         },
+                                         {
+                                             "value":  "Ethernet",
+                                             "label":  "Hardwired WT32-ETH01 Reliability"
+                                         },
+                                         {
+                                             "value":  "24/7",
+                                             "label":  "Continuous Fertigation Monitoring"
+                                         }
+                                     ],
+                         "background":  {
+                                            "headline":  "Premium greenhouse melons fail fast when nutrient EC/pH drifts even slightly.",
+                                            "narrative":  "Commercial hydroponic melon greenhouses require tight control over nutrient concentration (TDS), acidity (pH), water temperature, and irrigation volume. Relying on Wi-Fi-only hobby boards inside metal-framed greenhouses caused frequent dropouts.",
+                                            "contextPoints":  [
+                                                                  "Humidity and nutrient mist corrode unprotected electronics inside greenhouse environments.",
+                                                                  "Needed deterministic wired Ethernet connectivity (WT32-ETH01) with local LCD 20Ã—4 readout for agronomists.",
+                                                                  "7 simultaneous units required standardized wiring harnesses and repeatable QA calibration routines."
+                                                              ]
+                                        },
+                         "brainstorm":  {
+                                            "empathy":  {
+                                                            "mindset":  "Greenhouse technicians want to glance at an enclosure door and immediately trust the pH, TDS, and pump state.",
+                                                            "painPoints":  [
+                                                                               "Unstable Wi-Fi signals inside steel-truss greenhouses.",
+                                                                               "Sensor drift between pH and TDS probes without structured calibration workflows.",
+                                                                               "Messy panel wiring making field replacement slow."
+                                                                           ]
+                                                        },
+                                            "journey":  {
+                                                            "flow":  "Power On â†’ Ethernet Handshake â†’ Local 20Ã—4 LCD Live Readout â†’ Automated Pump Relay â†’ Cloud Telemetry",
+                                                            "bottlenecks":  [
+                                                                                "Analog noise between pH/TDS probes and AC pump relays â€” mitigated via isolated power routing and pull-up/down filtering.",
+                                                                                "Field calibration without reflashing â€” solved with a physical 5-second hold button for local calibration/staging."
+                                                                            ]
+                                                        },
+                                            "principles":  [
+                                                               {
+                                                                   "title":  "Industrial Panel Discipline",
+                                                                   "desc":  "Weather-sealed wall enclosures with clear front LCD telemetry and clean internal power distribution."
+                                                               },
+                                                               {
+                                                                   "title":  "Wired-First Telemetry",
+                                                                   "desc":  "WT32-ETH01 Ethernet eliminates wireless packet loss in critical irrigation cycles."
+                                                               },
+                                                               {
+                                                                   "title":  "Repeatable QA Diagnostics",
+                                                                   "desc":  "Built structured bench testing across all 7 units prior to greenhouse installation."
+                                                               }
+                                                           ]
+                                        },
+                         "architecture":  {
+                                              "headline":  "WT32-ETH01 FreeRTOS core driving 5 precision sensors and pump relay actuation.",
+                                              "description":  "A clean schematic bridges I2C (LCD 20Ã—4, BME680), OneWire (DS18B20 water temp), pulse interrupts (water flow meter), and ADC channels (pH \u0026 TDS) into a deterministic FreeRTOS polling \u0026 control loop.",
+                                              "steps":  [
+                                                            {
+                                                                "step":  "01",
+                                                                "title":  "Circuit \u0026 Schematic Design",
+                                                                "detail":  "Full Cirkit Designer wiring blueprint mapping isolated 5V power rails, sensor buses, and relay triggers."
+                                                            },
+                                                            {
+                                                                "step":  "02",
+                                                                "title":  "Panel Fabrication",
+                                                                "detail":  "Assembled 7 standardized enclosures with front-mounted 20Ã—4 LCD, physical push button, and PG cable glands."
+                                                            },
+                                                            {
+                                                                "step":  "03",
+                                                                "title":  "FreeRTOS Firmware",
+                                                                "detail":  "Concurrent sensor filtering, moving-average noise rejection, LCD refresh, and Ethernet telemetry push."
+                                                            },
+                                                            {
+                                                                "step":  "04",
+                                                                "title":  "Field QA \u0026 Calibration",
+                                                                "detail":  "Verified flow accuracy, pH buffer calibration, and multi-day burn-in testing before deployment."
+                                                            }
+                                                        ]
+                                          },
+                         "gallery":  [
+                                         {
+                                             "src":  "/images/projects/sarva/cover.png",
+                                             "caption":  "Live greenhouse installation, internal industrial panel layout, and 7 assembled units ready for deployment",
+                                             "tag":  "Field Deployment"
+                                         },
+                                         {
+                                             "src":  "/images/projects/sarva/schematic.png",
+                                             "caption":  "Complete WT32-ETH01 multi-sensor \u0026 relay automation schematic",
+                                             "tag":  "Hardware Schematic"
+                                         }
+                                     ],
+                         "outcome":  {
+                                         "delivered":  [
+                                                           "Assembled, calibrated, and deployed 7 full greenhouse automation units across Central Java.",
+                                                           "Delivered stable real-time pH, TDS, water flow, water temp, and microclimate telemetry."
+                                                       ],
+                                         "remains":  [
+                                                         "Custom PCB revision to replace point-to-point harness wiring for faster batch assembly."
+                                                     ]
+                                     }
+                     },
+                     {
+                         "slug":  "bily-interior-cad",
+                         "title":  "Bily Interior 3D CAD",
+                         "shortTitle":  "Bily Interior",
+                         "subtitle":  "Company Profile, Dynamic Admin CMS \u0026 Client-Side 3D CAD Approval Portal",
+                         "year":  "2026",
+                         "role":  "Lead Full-Stack Engineer",
+                         "organization":  "Bily Interior Purwokerto",
+                         "period":  "Nov 2026 â€“ Present",
+                         "status":  "Production",
+                         "category":  "Full-Stack",
+                         "featured":  true,
+                         "has3DModel":  null,
+                         "coverImage":  "/images/projects/bily/cover.svg",
+                         "accentColor":  "#d97706",
+                         "summary":  "Architected a full-stack company profile, dynamic Admin CMS, and order-code-based 3D CAD client preview portal using Next.js 15, Three.js, and offline OpenCASCADE WASM (occt-import-js) supporting .step, .stl, .obj, and .glb inspection with direct revision approvals.",
+                         "stack":  [
+                                       "Next.js 15",
+                                       "React 19",
+                                       "TypeScript",
+                                       "Three.js",
+                                       "OpenCASCADE WASM",
+                                       "Prisma",
+                                       "SQLite",
+                                       "HMAC-SHA256 / Zod"
+                                   ],
+                         "metrics":  [
+                                         {
+                                             "value":  "4 Formats",
+                                             "label":  "Client-Side .STEP, .STL, .OBJ \u0026 .GLB"
+                                         },
+                                         {
+                                             "value":  "3 Modes",
+                                             "label":  "Solid, Wireframe \u0026 X-Ray CAD Views"
+                                         },
+                                         {
+                                             "value":  "Zero CDN",
+                                             "label":  "Offline OpenCASCADE WASM Parsing"
+                                         },
+                                         {
+                                             "value":  "E2E Tested",
+                                             "label":  "Hardened Auth \u0026 Security Test Suite"
+                                         }
+                                     ],
+                         "background":  {
+                                            "headline":  "Interior clients struggled to visualize 2D drawings before expensive fabrication began.",
+                                            "narrative":  "Custom interior and cabinetry clients often requested late-stage revisions because static PDFs failed to convey proportions, spatial depth, and joinery details. Sending raw CAD files required specialized desktop software clients did not own.",
+                                            "contextPoints":  [
+                                                                  "Clients needed a zero-login order-code link to inspect their 3D kitchen/interior design directly in the browser.",
+                                                                  "Designers needed a unified Admin CMS to update portfolio items, testimonials, FAQs, and upload raw .STEP/.GLB CAD models.",
+                                                                  "File uploads and admin sessions required production-grade security against path traversal and unauthorized access."
+                                                              ]
+                                        },
+                         "brainstorm":  {
+                                            "empathy":  {
+                                                            "mindset":  "Homeowners want to orbit around their future interior with confidence before signing off on production.",
+                                                            "painPoints":  [
+                                                                               "Cannot open .STEP or .STL files sent over WhatsApp.",
+                                                                               "Unclear approval status across scattered chat threads.",
+                                                                               "Slow feedback loops between designer and fabrication workshop."
+                                                                           ]
+                                                        },
+                                            "journey":  {
+                                                            "flow":  "Enter Order Code â†’ Orbit 3D CAD Model â†’ Switch Solid/Wireframe/X-Ray â†’ Approve or Request Revision",
+                                                            "bottlenecks":  [
+                                                                                "Parsing heavy B-Rep .STEP files in browser â€” solved with offline OpenCASCADE WASM (`occt-import-js`) tessellation.",
+                                                                                "Securing client uploads â€” solved with HMAC-SHA256 HttpOnly cookies, bcryptjs, Zod validation, and path-traversal guards."
+                                                                            ]
+                                                        },
+                                            "principles":  [
+                                                               {
+                                                                   "title":  "Zero-Friction 3D Review",
+                                                                   "desc":  "Clients inspect exact engineering geometry in any modern browser without installing CAD viewers."
+                                                               },
+                                                               {
+                                                                   "title":  "Hardened by Default",
+                                                                   "desc":  "Backed by automated E2E and security tests covering auth, upload sanitization, and CMS mutations."
+                                                               },
+                                                               {
+                                                                   "title":  "Structured Approval Stepper",
+                                                                   "desc":  "Visual progress tracker ties every 3D revision directly to client sign-off."
+                                                               }
+                                                           ]
+                                        },
+                         "architecture":  {
+                                              "headline":  "Next.js 15 App Router + Prisma/SQLite + Client-Side WebGL/WASM CAD Engine.",
+                                              "description":  "Separates public marketing pages, protected Admin CMS routes, and an isolated client-side CAD viewport capable of tessellating native engineering STEP geometry locally.",
+                                              "steps":  [
+                                                            {
+                                                                "step":  "01",
+                                                                "title":  "Dynamic CMS \u0026 Prisma Schema",
+                                                                "detail":  "Full CRUD for site settings, services, portfolio, testimonials, FAQs, and consultation leads."
+                                                            },
+                                                            {
+                                                                "step":  "02",
+                                                                "title":  "WASM + Three.js Viewport",
+                                                                "detail":  "Loads .step/.stp via occt-import-js and .stl/.obj/.glb via Three.js loaders with Solid/Wireframe/X-Ray shading."
+                                                            },
+                                                            {
+                                                                "step":  "03",
+                                                                "title":  "Security Hardening",
+                                                                "detail":  "HMAC-SHA256 HttpOnly sessions, bcryptjs password hashing, Zod payload validation, and safe file streaming."
+                                                            },
+                                                            {
+                                                                "step":  "04",
+                                                                "title":  "Automated E2E \u0026 Security Suite",
+                                                                "detail":  "Automated verification scripts guarding API boundaries, auth flows, and upload paths."
+                                                            }
+                                                        ]
+                                          },
+                         "gallery":  [
+                                         {
+                                             "src":  "/images/projects/bily/cover.svg",
+                                             "caption":  "Interactive 3D CAD Client Preview Portal architecture with Solid, Wireframe \u0026 X-Ray inspection modes",
+                                             "tag":  "3D CAD Viewport"
+                                         }
+                                     ],
+                         "outcome":  {
+                                         "delivered":  [
+                                                           "Shipped complete company profile, Admin CMS, and 3D CAD client approval portal in Next.js 15.",
+                                                           "Verified browser-native .STEP/.STL/.OBJ/.GLB rendering without external cloud conversion costs."
+                                                       ],
+                                         "remains":  [
+                                                         "Adding dimension measurement tape and section-plane slicing inside the client viewport."
+                                                     ]
+                                     }
+                     },
+                     {
+                         "slug":  "isyara",
+                         "title":  "Isyara",
+                         "shortTitle":  "Isyara",
+                         "subtitle":  "Gamified Sign Language \u0026 Logic Companion for Deaf Learners",
+                         "year":  "2025",
+                         "role":  "Lead UI/UX Designer",
+                         "organization":  "FESMARO 2025 (2nd Place National UX)",
+                         "period":  "Mar 2025 â€“ May 2025",
+                         "status":  "Awarded",
+                         "category":  "UI/UX Design",
+                         "featured":  true,
+                         "has3DModel":  null,
+                         "coverImage":  "/images/projects/isyara/cover.png",
+                         "accentColor":  "#2563eb",
+                         "summary":  "Award-winning mobile UX concept (2nd Place FESMARO 2025, Universitas Negeri Malang) combining playful dolphin mascot companionship (\"Poris\"), logic puzzles (\"Pikir\"), and interactive sign-language communication games (\"Sapa\") to make inclusive learning joyful for deaf children.",
+                         "stack":  [
+                                       "Figma",
+                                       "User Research",
+                                       "Gamification UX",
+                                       "Inclusive Design",
+                                       "Design System",
+                                       "Usability Testing"
+                                   ],
+                         "metrics":  [
+                                         {
+                                             "value":  "2nd Place",
+                                             "label":  "National UX Design FESMARO 2025"
+                                         },
+                                         {
+                                             "value":  "2 Pillars",
+                                             "label":  "Logic (Pikir) \u0026 Sign Communication (Sapa)"
+                                         },
+                                         {
+                                             "value":  "Mascot UX",
+                                             "label":  "Virtual Companion \"Poris\" Retention Loop"
+                                         }
+                                     ],
+                         "background":  {
+                                            "headline":  "Learning apps for deaf children are often clinical, text-heavy, and emotionally isolating.",
+                                            "narrative":  "Many educational tools treat sign language learning as static flashcard memorization. Deaf learners benefit deeply from visual storytelling, abstract logic play, and emotionally warm feedback loops that bridge communication with peers and family.",
+                                            "contextPoints":  [
+                                                                  "Explored how gamified visual cues reduce cognitive friction compared to dense Indonesian text instructions.",
+                                                                  "Balanced two core developmental needs: logical/abstract thinking and expressive sign-language communication."
+                                                              ]
+                                        },
+                         "brainstorm":  {
+                                            "empathy":  {
+                                                            "mindset":  "Young deaf learners thrive when learning feels like caring for a friend and going on visual adventures.",
+                                                            "painPoints":  [
+                                                                               "Audio-dependent educational games exclude deaf children by default.",
+                                                                               "Static sign dictionaries fail to hold attention beyond a few minutes.",
+                                                                               "Parents and hearing peers lack an approachable bridge to practice together."
+                                                                           ]
+                                                        },
+                                            "journey":  {
+                                                            "flow":  "Greet Poris Mascot â†’ Choose Pikir (Logic) or Sapa (Communication) â†’ Complete Mission â†’ Earn Coins \u0026 Care for Poris",
+                                                            "bottlenecks":  [
+                                                                                "Keeping navigation uncluttered for young learners â€” solved with a 3-tab bottom bar and oversized illustrated action cards."
+                                                                            ]
+                                                        },
+                                            "principles":  [
+                                                               {
+                                                                   "title":  "Visual-First Clarity",
+                                                                   "desc":  "Every interaction communicates through expressive illustration, color hierarchy, and clear iconography."
+                                                               },
+                                                               {
+                                                                   "title":  "Dual-Track Mastery",
+                                                                   "desc":  "Pairs Pikir (cognitive logic puzzles) with Sapa (interactive sign \u0026 communication scenarios)."
+                                                               },
+                                                               {
+                                                                   "title":  "Emotional Continuity",
+                                                                   "desc":  "Virtual pet \"Poris\" turns daily practice into a rewarding habit loop."
+                                                               }
+                                                           ]
+                                        },
+                         "architecture":  {
+                                              "headline":  "Playful, accessible design system tailored for young visual learners.",
+                                              "description":  "Structured around high-contrast oceanic blues, soft rounded cards, and generous touch targets.",
+                                              "steps":  [
+                                                            {
+                                                                "step":  "01",
+                                                                "title":  "Discovery \u0026 Inclusion Audit",
+                                                                "detail":  "Mapped communication barriers between deaf learners, teachers, and hearing families."
+                                                            },
+                                                            {
+                                                                "step":  "02",
+                                                                "title":  "Gamification Loop",
+                                                                "detail":  "Designed Poris care mechanics, mission progression, and coin rewards."
+                                                            },
+                                                            {
+                                                                "step":  "03",
+                                                                "title":  "High-Fidelity Prototyping",
+                                                                "detail":  "Built interactive Figma flows for Pikir logic challenges and Sapa camera/sign recognition."
+                                                            }
+                                                        ]
+                                          },
+                         "gallery":  [
+                                         {
+                                             "src":  "/images/projects/isyara/cover.png",
+                                             "caption":  "Isyara core experience: Poris companion, Pikir (Logic), and Sapa (Communication)",
+                                             "tag":  "Core Product"
+                                         },
+                                         {
+                                             "src":  "/images/projects/isyara/slide-2.png",
+                                             "caption":  "Visual exploration and inclusive learning flows",
+                                             "tag":  "UX Flow"
+                                         },
+                                         {
+                                             "src":  "/images/projects/isyara/slide-3.png",
+                                             "caption":  "Interactive game screens and visual feedback states",
+                                             "tag":  "UI Screens"
+                                         },
+                                         {
+                                             "src":  "/images/projects/isyara/slide-5.png",
+                                             "caption":  "Design system components and mascot illustrations",
+                                             "tag":  "Design System"
+                                         }
+                                     ],
+                         "outcome":  {
+                                         "delivered":  [
+                                                           "Won 2nd Place in National UX Design Competition FESMARO 2025 at Universitas Negeri Malang.",
+                                                           "Delivered a complete interactive Figma prototype validated with usability reviews."
+                                                       ],
+                                         "remains":  [
+                                                         "Integrating on-device MediaPipe hand-landmark sign recognition for real-time Sapa practice."
+                                                     ]
+                                     }
+                     },
+                     {
+                         "slug":  "arsip",
+                         "title":  "Arsip",
+                         "shortTitle":  "Arsip",
+                         "subtitle":  "Hyperlocal Physical Book-Sharing \u0026 Circular Literacy App",
+                         "year":  "2025",
+                         "role":  "UX Researcher \u0026 Product Designer",
+                         "organization":  "Independent Case Study",
+                         "period":  "2025",
+                         "status":  "Concept",
+                         "category":  "UI/UX Design",
+                         "featured":  false,
+                         "has3DModel":  null,
+                         "coverImage":  "/images/projects/arsip/cover.png",
+                         "accentColor":  "#7c3aed",
+                         "summary":  "A hyperlocal book-sharing mobile experience designed from primary user interviews to combat book affordability barriers (6.3% of monthly minimum wage per book) and paper waste (11.2% of Indonesia waste composition).",
+                         "stack":  [
+                                       "Figma",
+                                       "User Interviews",
+                                       "Persona Modeling",
+                                       "Information Architecture",
+                                       "Mobile UI"
+                                   ],
+                         "metrics":  [
+                                         {
+                                             "value":  "11.2%",
+                                             "label":  "Paper \u0026 Cardboard Share of National Waste"
+                                         },
+                                         {
+                                             "value":  "6.3%",
+                                             "label":  "Monthly Minimum Wage per New Book (5Ã— US)"
+                                         },
+                                         {
+                                             "value":  "76%",
+                                             "label":  "Interviewees Want Nearby Book-Sharing"
+                                         }
+                                     ],
+                         "background":  {
+                                            "headline":  "Readers love physical books, yet high prices and shelf clutter stall circular reading.",
+                                            "narrative":  "Through direct interviews with Indonesian book readers alongside SIPSN KLHK environmental data, Arsip uncovers why finished books gather dust while nearby readers struggle to afford new titles.",
+                                            "contextPoints":  [
+                                                                  "76% of interviewed readers explicitly wanted an app showing available physical books within a nearby radius.",
+                                                                  "Buying a single new book consumes ~6.3% of Indonesiaâ€™s monthly minimum wage â€” 5Ã— heavier than in the US (2.5%)."
+                                                              ]
+                                        },
+                         "brainstorm":  {
+                                            "empathy":  {
+                                                            "mindset":  "Readers prefer the tactility of physical books over e-books, but hate wasting money on titles they finish in a week.",
+                                                            "painPoints":  [
+                                                                               "Finished or dropped books create clutter at home.",
+                                                                               "Trust and coordination friction when lending books to strangers.",
+                                                                               "No easy way to browse what neighbors already own."
+                                                                           ]
+                                                        },
+                                            "journey":  {
+                                                            "flow":  "Set Local Radius (e.g. Banyumas) â†’ Browse Nearby Shelves â†’ Request Borrow â†’ Meet \u0026 Exchange â†’ Return \u0026 Rate",
+                                                            "bottlenecks":  [
+                                                                                "Discovery friction â€” solved with radius filters (\"Terdekat\", \"Terbaru\") and clean cover-first browsing cards."
+                                                                            ]
+                                                        },
+                                            "principles":  [
+                                                               {
+                                                                   "title":  "Neighborhood-First Discovery",
+                                                                   "desc":  "Surfaces real physical books within walking or short-ride distance."
+                                                               },
+                                                               {
+                                                                   "title":  "Warm Editorial Minimalism",
+                                                                   "desc":  "Lets book covers breathe with crisp typography and calm violet accents."
+                                                               },
+                                                               {
+                                                                   "title":  "Trustworthy Lending Loop",
+                                                                   "desc":  "Clear borrower status, shelf inventory (\"Buku Saya\"), and transparent pickup coordination."
+                                                               }
+                                                           ]
+                                        },
+                         "architecture":  {
+                                              "headline":  "Research-driven IA from interview questions to high-fidelity mobile flows.",
+                                              "description":  "Every screen traces directly back to the 7 core interview questions and 3 quantified pain points.",
+                                              "steps":  [
+                                                            {
+                                                                "step":  "01",
+                                                                "title":  "Qualitative Interviews",
+                                                                "detail":  "Conducted reader interviews on physical vs. e-book habits, budgets, and lending friction."
+                                                            },
+                                                            {
+                                                                "step":  "02",
+                                                                "title":  "Data Synthesis",
+                                                                "detail":  "Combined interview insights with SIPSN KLHK waste statistics and literacy affordability metrics."
+                                                            },
+                                                            {
+                                                                "step":  "03",
+                                                                "title":  "Mobile UI \u0026 Prototype",
+                                                                "detail":  "Designed Home discovery, local shelf browsing, and personal library management."
+                                                            }
+                                                        ]
+                                          },
+                         "gallery":  [
+                                         {
+                                             "src":  "/images/projects/arsip/cover.png",
+                                             "caption":  "Arsip mobile app showcased in warm physical bookshelf context",
+                                             "tag":  "Product Showcase"
+                                         },
+                                         {
+                                             "src":  "/images/projects/arsip/research.png",
+                                             "caption":  "User Research board: interview prompts and quantified Indonesian literacy \u0026 waste metrics",
+                                             "tag":  "User Research"
+                                         },
+                                         {
+                                             "src":  "/images/projects/arsip/slide-2.png",
+                                             "caption":  "User personas, empathy insights, and problem framing",
+                                             "tag":  "Brainstorm"
+                                         },
+                                         {
+                                             "src":  "/images/projects/arsip/slide-3.png",
+                                             "caption":  "Information architecture and core interaction flows",
+                                             "tag":  "IA \u0026 Flows"
+                                         }
+                                     ],
+                         "outcome":  {
+                                         "delivered":  [
+                                                           "Produced a complete end-to-end UX research \u0026 mobile UI case study grounded in Indonesian reader data."
+                                                       ],
+                                         "remains":  [
+                                                         "Validating deposit/trust-score mechanics with a local Banyumas university book club pilot."
+                                                     ]
+                                     }
+                     },
+                     {
+                         "slug":  "lumina",
+                         "title":  "Lumina",
+                         "shortTitle":  "Lumina",
+                         "subtitle":  "Spatial 3D Isometric Smart Home Control Experience",
+                         "year":  "2025",
+                         "role":  "Product \u0026 Spatial UI Designer",
+                         "organization":  "Smart Home Exploration",
+                         "period":  "2025",
+                         "status":  "Concept",
+                         "category":  "UI/UX Design",
+                         "featured":  false,
+                         "has3DModel":  null,
+                         "coverImage":  "/images/projects/lumina/cover.png",
+                         "accentColor":  "#38bdf8",
+                         "summary":  "Reimagining smart home control from sterile toggle lists into a living 3D isometric floorplan where every air purifier, AC unit, robot vacuum, and speaker sits exactly where it lives in your home.",
+                         "stack":  [
+                                       "Figma",
+                                       "Spatial UI",
+                                       "Isometric 3D Art Direction",
+                                       "IoT Interaction Design"
+                                   ],
+                         "metrics":  [
+                                         {
+                                             "value":  "1:1 Map",
+                                             "label":  "Spatial Floorplan Replaces Toggle Lists"
+                                         },
+                                         {
+                                             "value":  "4 Rooms",
+                                             "label":  "Instant Room Switching \u0026 Live Status"
+                                         },
+                                         {
+                                             "value":  "0.5s",
+                                             "label":  "Target Tap-to-Actuate Device Control"
+                                         }
+                                     ],
+                         "background":  {
+                                            "headline":  "Scrolling through 25 identical toggle cards breaks mental mapping of your own home.",
+                                            "narrative":  "Conventional smart home apps force users to remember arbitrary names like \"Living Room AC 2\" or \"Plug 4\". Lumina maps devices directly onto an interactive architectural floorplan with subtle ambient energy lines.",
+                                            "contextPoints":  [
+                                                                  "Explores how spatial computing principles make IoT controls immediately legible without reading labels.",
+                                                                  "Designed to complement real ESP32/MQTT smart-home ecosystems."
+                                                              ]
+                                        },
+                         "brainstorm":  {
+                                            "empathy":  {
+                                                            "mindset":  "Users think of devices by where they are in the room, not by database device IDs.",
+                                                            "painPoints":  [
+                                                                               "Cognitive overhead scanning long lists of identical switches.",
+                                                                               "Hard to tell at a glance which rooms still have active appliances."
+                                                                           ]
+                                                        },
+                                            "journey":  {
+                                                            "flow":  "Open Spatial Floorplan â†’ Filter Room Pill â†’ Tap Glowing Device Pin â†’ Adjust State Directly",
+                                                            "bottlenecks":  [
+                                                                                "Preventing visual clutter in multi-device rooms â€” solved with soft translucent device nodes and room-level focus pills."
+                                                                            ]
+                                                        },
+                                            "principles":  [
+                                                               {
+                                                                   "title":  "Spatial Memory First",
+                                                                   "desc":  "Position encodes identity â€” tap the AC on the bedroom wall directly."
+                                                               },
+                                                               {
+                                                                   "title":  "Ambient Feedback",
+                                                                   "desc":  "Subtle luminous floor lines visualize active power and airflow states."
+                                                               }
+                                                           ]
+                                        },
+                         "architecture":  {
+                                              "headline":  "Isometric room canvas paired with clean room-filter navigation.",
+                                              "description":  "Built as a calm, airy spatial interface bridging physical IoT architecture and effortless mobile ergonomics.",
+                                              "steps":  [
+                                                            {
+                                                                "step":  "01",
+                                                                "title":  "Spatial Layout Study",
+                                                                "detail":  "Rendered clean architectural isometric room geometry with clear sightlines."
+                                                            },
+                                                            {
+                                                                "step":  "02",
+                                                                "title":  "Device Callout System",
+                                                                "detail":  "Crafted floating interactive badges for AC, air purifier, smart speaker, and vacuum."
+                                                            }
+                                                        ]
+                                          },
+                         "gallery":  [
+                                         {
+                                             "src":  "/images/projects/lumina/cover.png",
+                                             "caption":  "Lumina spatial 3D floorplan with glowing IoT device callouts",
+                                             "tag":  "Spatial Concept"
+                                         },
+                                         {
+                                             "src":  "/images/projects/lumina/slide-2.png",
+                                             "caption":  "Detailed room controls and ambient telemetry states",
+                                             "tag":  "Interface Detail"
+                                         }
+                                     ],
+                         "outcome":  {
+                                         "delivered":  [
+                                                           "Created a distinctive spatial IoT UI direction bridging industrial design and mobile ergonomics."
+                                                       ],
+                                         "remains":  [
+                                                         "Prototyping live WebGL floorplan controls connected to an MQTT smart-home broker."
+                                                     ]
+                                     }
+                     },
+                     {
+                         "slug":  "catalyst-unsoed",
+                         "title":  "Catalyst Unsoed",
+                         "shortTitle":  "Catalyst",
+                         "subtitle":  "Tech Community Platform \u0026 15-Session UI/UX Curriculum",
+                         "year":  "2026",
+                         "role":  "Head of UI/UX \u0026 Web Designer",
+                         "organization":  "Catalyst Unsoed",
+                         "period":  "Feb 2026 â€“ Dec 2026",
+                         "status":  "Production",
+                         "category":  "Full-Stack",
+                         "featured":  false,
+                         "has3DModel":  null,
+                         "coverImage":  "/images/projects/catalyst/cover.png",
+                         "accentColor":  "#9333ea",
+                         "summary":  "Led 6 UI/UX staff at Catalyst Unsoed to design the community web presence and deliver 15 hands-on UI/UX workshops for 50+ university members covering Figma systems, UX research, wireframing, and competition readiness.",
+                         "stack":  [
+                                       "Figma",
+                                       "Web Design",
+                                       "Design Leadership",
+                                       "Curriculum Design",
+                                       "Community Systems"
+                                   ],
+                         "metrics":  [
+                                         {
+                                             "value":  "50+",
+                                             "label":  "Active Members Mentored"
+                                         },
+                                         {
+                                             "value":  "15",
+                                             "label":  "Structured UI/UX Learning Sessions"
+                                         },
+                                         {
+                                             "value":  "6 Staff",
+                                             "label":  "UI/UX Division Team Led"
+                                         }
+                                     ],
+                         "background":  {
+                                            "headline":  "Elevating student tech communities from ad-hoc workshops to a cohesive design studio.",
+                                            "narrative":  "Catalyst Unsoed needed a bold digital home to showcase student portfolios, divisions, and project timelines alongside a structured learning track that prepares members for national hackathons and UX competitions.",
+                                            "contextPoints":  [
+                                                                  "Built a dark, high-contrast visual identity with crisp portfolio cards and phase-by-phase onboarding timelines.",
+                                                                  "Standardized mentorship across 15 progressive modules from UI fundamentals to advanced Figma auto-layout."
+                                                              ]
+                                        },
+                         "brainstorm":  {
+                                            "empathy":  {
+                                                            "mindset":  "New students feel overwhelmed by design tools and want a clear roadmap from zero to competition-ready portfolio.",
+                                                            "painPoints":  [
+                                                                               "Fragmented tutorials without critique or real project milestones.",
+                                                                               "Lack of a unified showcase for student engineering and design work."
+                                                                           ]
+                                                        },
+                                            "journey":  {
+                                                            "flow":  "Discover Catalyst â†’ Explore Divisions \u0026 Portfolios â†’ Join Onboarding Phase â†’ Ship Competition Projects",
+                                                            "bottlenecks":  [
+                                                                                "Balancing futuristic visual energy with readable documentation â€” solved with structured cards and clear phase steppers."
+                                                                            ]
+                                                        },
+                                            "principles":  [
+                                                               {
+                                                                   "title":  "Studio-Grade Standards",
+                                                                   "desc":  "Treats student portfolios with the same editorial polish as professional agencies."
+                                                               },
+                                                               {
+                                                                   "title":  "Learn by Shipping",
+                                                                   "desc":  "Every curriculum phase ends with a tangible wireframe, prototype, or critique."
+                                                               }
+                                                           ]
+                                        },
+                         "architecture":  {
+                                              "headline":  "Unified web showcase paired with progressive division onboarding.",
+                                              "description":  "Combines high-impact hero art direction, multi-project carousels, and structured phase timelines.",
+                                              "steps":  [
+                                                            {
+                                                                "step":  "01",
+                                                                "title":  "Brand \u0026 Visual Identity",
+                                                                "detail":  "Crafted deep ultraviolet \u0026 obsidian studio aesthetics with sharp geometric typography."
+                                                            },
+                                                            {
+                                                                "step":  "02",
+                                                                "title":  "Portfolio \u0026 Timeline UI",
+                                                                "detail":  "Designed interactive project showcases and step-by-step onboarding timelines."
+                                                            },
+                                                            {
+                                                                "step":  "03",
+                                                                "title":  "15-Session Mentorship",
+                                                                "detail":  "Directed 6 staff to teach UI Intro, Figma Tools, UX Process, UX Writing, and Advanced Prototyping."
+                                                            }
+                                                        ]
+                                          },
+                         "gallery":  [
+                                         {
+                                             "src":  "/images/projects/catalyst/cover.png",
+                                             "caption":  "Catalyst web platform hero, portfolio showcase cards, and onboarding timeline",
+                                             "tag":  "Web Platform"
+                                         },
+                                         {
+                                             "src":  "/images/projects/catalyst/slide-2.png",
+                                             "caption":  "Extended visual system and division showcase screens",
+                                             "tag":  "Visual System"
+                                         }
+                                     ],
+                         "outcome":  {
+                                         "delivered":  [
+                                                           "Mentored 50+ members across 15 structured UI/UX sessions.",
+                                                           "Delivered cohesive web design and division identity for Catalyst Unsoed."
+                                                       ],
+                                         "remains":  [
+                                                         "Expanding open-source component library templates for incoming cohorts."
+                                                     ]
+                                     }
+                     }
+                 ]
+}
