@@ -13,6 +13,11 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       return;
     }
 
+    // Use native hardware-accelerated touch momentum on mobile/tablet touchscreens for lighter, silkier scrolling
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      return;
+    }
+
     const lenis = new Lenis({
       duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

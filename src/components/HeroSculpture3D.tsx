@@ -25,9 +25,11 @@ function createRefractionBackdropTexture(
   firstName: string,
   lastName: string
 ): THREE.CanvasTexture {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const cw = Math.max(512, Math.round(width * dpr));
-  const ch = Math.max(512, Math.round(height * dpr));
+  const isMobile = width < 768;
+  const isPortrait = height > width;
+  const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2);
+  const cw = Math.max(384, Math.round(width * dpr));
+  const ch = Math.max(384, Math.round(height * dpr));
 
   const canvas = document.createElement('canvas');
   canvas.width = cw;
@@ -50,21 +52,23 @@ function createRefractionBackdropTexture(
     ctx.fillStyle = glow1;
     ctx.fillRect(0, 0, cw, ch);
 
-    // 2. Giant Manrope ExtraBold "arga" (upper-left extending toward center) & "aryanta" (lower-right extending toward center)
-    // Positioned so the spinning 3D glass logo overlaps & refracts the inner edges of both words!
-    const fontSize = Math.round(Math.min(cw * 0.165, ch * 0.27));
+    // 2. Giant Manrope ExtraBold "arga" & "aryanta"
+    // On portrait mobile screens, scale typography proportionally so both words frame the 3D logo cleanly
+    const fontSize = isPortrait
+      ? Math.round(Math.min(cw * 0.21, ch * 0.15))
+      : Math.round(Math.min(cw * 0.165, ch * 0.27));
     ctx.fillStyle = '#f5f5f0';
     ctx.font = `800 ${fontSize}px "Manrope", -apple-system, BlinkMacSystemFont, sans-serif`;
     ctx.textBaseline = 'top';
 
-    const padX = cw * 0.055;
-    const padTop = ch * 0.14;
+    const padX = isPortrait ? cw * 0.065 : cw * 0.055;
+    const padTop = isPortrait ? ch * 0.17 : ch * 0.14;
     ctx.textAlign = 'left';
     ctx.fillText(firstName, padX, padTop);
 
     ctx.textBaseline = 'bottom';
     ctx.textAlign = 'right';
-    ctx.fillText(lastName, cw - padX, ch - ch * 0.09);
+    ctx.fillText(lastName, cw - padX, ch - (isPortrait ? ch * 0.16 : ch * 0.09));
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -86,17 +90,25 @@ export function HeroSculpture3D({
     const scene = new THREE.Scene();
     const width = container.clientWidth || 1280;
     const height = container.clientHeight || 720;
+    const isMobile = width < 768;
+    const aspect = width / height;
 
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
-    camera.position.set(0, 0, 5.6);
+    const getCameraZ = (asp: number) =>
+      asp < 0.85 ? 5.6 + (0.85 - asp) * 4.4 : 5.6;
+
+    const camera = new THREE.PerspectiveCamera(34, aspect, 0.1, 100);
+    camera.position.set(0, 0, getCameraZ(aspect));
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: !isMobile,
       alpha: true,
       powerPreference: 'high-performance',
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 2));
+    if (isMobile) {
+      renderer.transmissionResolutionScale = 0.5;
+    }
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
     container.appendChild(renderer.domElement);
@@ -105,7 +117,7 @@ export function HeroSculpture3D({
     // genuinely refracts, bends, and frosts the "arga" & "aryanta" text right through the 3D logo!
     const dist = camera.position.z - -1.6;
     const visH = 2 * Math.tan((camera.fov * Math.PI) / 360) * dist;
-    const visW = visH * (width / height);
+    const visW = visH * aspect;
 
     let bgTex = createRefractionBackdropTexture(width, height, firstName, lastName);
     const bgPlaneMat = new THREE.MeshBasicMaterial({ map: bgTex });
@@ -210,8 +222,8 @@ export function HeroSculpture3D({
       bevelThickness: 0.046,
       bevelSize: 0.036,
       bevelOffset: 0,
-      bevelSegments: 10,
-      curveSegments: 36,
+      bevelSegments: isMobile ? 6 : 10,
+      curveSegments: isMobile ? 20 : 36,
     });
     extrudeGeo.center();
 
@@ -233,12 +245,16 @@ export function HeroSculpture3D({
       if (!container) return;
       const w = container.clientWidth || 320;
       const h = container.clientHeight || 320;
-      camera.aspect = w / h;
+      const asp = w / h;
+      camera.aspect = asp;
+      camera.position.z = getCameraZ(asp);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, w < 768 ? 1.25 : 2));
 
-      const newVisH = 2 * Math.tan((camera.fov * Math.PI) / 360) * dist;
-      const newVisW = newVisH * (w / h);
+      const curDist = camera.position.z - -1.6;
+      const newVisH = 2 * Math.tan((camera.fov * Math.PI) / 360) * curDist;
+      const newVisW = newVisH * asp;
       bgPlane.geometry.dispose();
       bgPlane.geometry = new THREE.PlaneGeometry(newVisW, newVisH);
 
@@ -252,8 +268,13 @@ export function HeroSculpture3D({
 
     const clock = new THREE.Clock();
     let rafId = 0;
+    let isVisible = true;
 
     const animate = () => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
       const t = clock.getElapsedTime();
       pointer.x += (pointer.tx - pointer.x) * 0.05;
       pointer.y += (pointer.ty - pointer.y) * 0.05;
@@ -266,9 +287,23 @@ export function HeroSculpture3D({
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(animate);
     };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        isVisible = visible;
+        if (visible && !rafId) {
+          clock.getDelta();
+          rafId = requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(container);
     rafId = requestAnimationFrame(animate);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);

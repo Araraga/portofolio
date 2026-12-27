@@ -152,7 +152,7 @@ export function SiteHeader({ profile = PROFILE }: { profile?: ProfileData }) {
 
           {/* Clean Contact Popover */}
           {contactOpen && (
-            <div className="absolute left-1/2 -translate-x-1/2 mt-3 w-[320px] sm:w-[344px] rounded-2xl bg-[#0c0e11]/95 backdrop-blur-2xl border border-white/14 p-5 text-[#f4f2ec] shadow-[0_24px_60px_rgba(0,0,0,0.45)] animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="absolute right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mt-3 w-[min(320px,calc(100vw-2.5rem))] sm:w-[344px] rounded-2xl bg-[#0c0e11]/95 backdrop-blur-2xl border border-white/14 p-5 text-[#f4f2ec] shadow-[0_24px_60px_rgba(0,0,0,0.45)] animate-in fade-in slide-in-from-top-2 duration-200">
               <div className="space-y-2.5">
                 <button
                   type="button"

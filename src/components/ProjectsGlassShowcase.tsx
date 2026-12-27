@@ -396,7 +396,7 @@ export function ProjectsGlassShowcase({
         touchStartY.current = null;
         touchStartX.current = null;
       }}
-      className="relative h-screen w-screen overflow-hidden select-none"
+      className="relative h-[100svh] w-screen overflow-hidden select-none touch-none"
       style={{
         background:
           'radial-gradient(circle at 52% 46%, #faf9f5 0%, #f4f2ec 54%, #e8e5dc 100%)',
@@ -452,21 +452,18 @@ export function ProjectsGlassShowcase({
                   router.push(`/projects/${project.slug}`);
                 }
               }}
-              className="absolute cursor-pointer group"
+              className="absolute cursor-pointer group w-[82vw] sm:w-[clamp(310px,46vw,760px)] max-w-[760px]"
               style={{
-                width: 'clamp(310px, 46vw, 760px)',
                 aspectRatio: '16 / 9',
                 transformStyle: 'preserve-3d',
                 willChange: 'transform, opacity',
               }}
             >
-              {/* Frosted Glass Frame (16:9 ratio from portofolio1) */}
+              {/* Frosted Glass Frame (16:9 ratio from portofolio1; lighter blur on mobile GPU) */}
               <div
-                className="relative w-full h-full overflow-hidden rounded-[6px]"
+                className="relative w-full h-full overflow-hidden rounded-[6px] backdrop-blur-[10px] sm:backdrop-blur-[20px]"
                 style={{
                   background: 'rgba(255, 255, 255, 0.22)',
-                  backdropFilter: 'blur(20px) saturate(135%)',
-                  WebkitBackdropFilter: 'blur(20px) saturate(135%)',
                   border: '1px solid rgba(255, 255, 255, 0.78)',
                   boxShadow:
                     '0 28px 65px -18px rgba(0, 0, 0, 0.16), 0 8px 22px -8px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 1px 0 0 rgba(255, 255, 255, 0.55)',
@@ -527,7 +524,7 @@ export function ProjectsGlassShowcase({
 
       {/* Bottom-Left Active Project Editorial HUD (clean — no 07/08 counter) */}
       {activeProject && (
-        <div className="fixed bottom-6 left-6 z-[2000] max-w-sm rounded-2xl bg-white/75 backdrop-blur-xl border border-black/10 p-4 shadow-[0_12px_36px_rgba(0,0,0,0.08)] cursor-auto">
+        <div className="fixed bottom-4 inset-x-4 md:inset-x-auto md:bottom-6 md:left-6 z-[2000] md:max-w-sm rounded-2xl bg-white/80 backdrop-blur-xl border border-black/10 p-3.5 md:p-4 shadow-[0_12px_36px_rgba(0,0,0,0.08)] cursor-auto">
           <div className="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#6c6a64]">
             <span>{activeProject.category}</span>
             {activeProject.has3DModel && (
@@ -536,7 +533,7 @@ export function ProjectsGlassShowcase({
               </span>
             )}
           </div>
-          <h1 className="mt-1 font-display font-extrabold text-xl sm:text-2xl text-[#111214] leading-tight">
+          <h1 className="mt-1 font-display font-extrabold text-lg sm:text-2xl text-[#111214] leading-tight">
             {activeProject.title}
           </h1>
           <p className="mt-1 text-xs text-[#55534d] line-clamp-2">
@@ -569,21 +566,24 @@ export function ProjectsGlassShowcase({
               Open Case Study
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
-            <span className="font-mono-tech text-[10px] text-[#6c6a64]">
+            <span className="font-mono-tech text-[10px] text-[#6c6a64] hidden sm:inline">
               Scroll or click card
+            </span>
+            <span className="font-mono-tech text-[10px] text-[#6c6a64] sm:hidden">
+              Swipe or tap
             </span>
           </div>
         </div>
       )}
 
-      {/* Bottom-Right Filter Pills & View Switcher */}
-      <div className="fixed bottom-6 right-6 z-[2000] flex flex-wrap items-center justify-end gap-1.5 max-w-md cursor-auto">
+      {/* Filter Pills & View Switcher (top bar under header on mobile so zero overlap; bottom-right on desktop!) */}
+      <div className="fixed top-[4.5rem] inset-x-4 md:top-auto md:inset-x-auto md:bottom-6 md:right-6 z-[2000] flex items-center md:flex-wrap md:justify-end gap-1.5 overflow-x-auto md:overflow-visible pb-1 md:pb-0 md:max-w-md cursor-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => setCategory(cat)}
-            className={`px-3 py-1.5 rounded-full text-[11px] font-medium backdrop-blur-xl border transition cursor-pointer ${
+            className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium backdrop-blur-xl border transition cursor-pointer ${
               category === cat
                 ? 'bg-[#111214] text-[#f4f2ec] border-[#111214]'
                 : 'bg-white/75 text-[#111214]/80 border-black/10 hover:bg-white'
@@ -596,7 +596,7 @@ export function ProjectsGlassShowcase({
           type="button"
           onClick={() => setViewMode('grid')}
           title="Switch to Grid View"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/80 hover:bg-white text-[#111214] border border-black/10 backdrop-blur-xl transition cursor-pointer"
+          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/80 hover:bg-white text-[#111214] border border-black/10 backdrop-blur-xl transition cursor-pointer"
         >
           <Grid2X2 className="w-3.5 h-3.5" />
           Grid

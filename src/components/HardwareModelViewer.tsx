@@ -38,18 +38,19 @@ export function HardwareModelViewer({
 
     const width = container.clientWidth || 480;
     const height = container.clientHeight || 420;
+    const isMobile = width < 768;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
     camera.position.set(0, 0.35, 6.4);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: !isMobile,
       alpha: true,
       powerPreference: 'high-performance',
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 1.8));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.28;
     container.appendChild(renderer.domElement);
@@ -153,8 +154,13 @@ export function HardwareModelViewer({
     let rafId = 0;
     let smoothYaw = 0;
     let smoothPitch = 0;
+    let isVisible = true;
 
     const animate = () => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
       const t = clock.getElapsedTime();
       const s = scrollRef.current;
 
@@ -171,10 +177,24 @@ export function HardwareModelViewer({
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(animate);
     };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        isVisible = visible;
+        if (visible && !rafId) {
+          clock.getDelta();
+          rafId = requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(container);
     rafId = requestAnimationFrame(animate);
 
     return () => {
       disposed = true;
+      observer.disconnect();
       cancelAnimationFrame(rafId);
       domEl.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
@@ -189,7 +209,7 @@ export function HardwareModelViewer({
 
   return (
     <div
-      className={`relative w-full h-full ${interactive ? 'cursor-grab active:cursor-grabbing' : ''} ${className}`}
+      className={`relative w-full h-full ${interactive ? 'cursor-grab active:cursor-grabbing touch-none' : ''} ${className}`}
     >
       <div ref={mountRef} className="w-full h-full" />
       {loading && (

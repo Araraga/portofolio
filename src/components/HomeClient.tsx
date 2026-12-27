@@ -338,7 +338,10 @@ export function HomeClient({ content }: { content?: SiteContent }) {
             </div>
           </div>
 
-          <div className="relative z-20 mt-auto flex items-end justify-between gap-4">
+          <div className="relative z-20 mt-auto flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="sm:hidden text-[11px] font-medium tracking-[0.04em] text-[#f5f5f0]/80 leading-relaxed">
+              {homeCopy.roleLine1} · {homeCopy.roleLine2}
+            </div>
             <button
               type="button"
               onClick={() => scrollTo('manifesto')}
@@ -358,7 +361,7 @@ export function HomeClient({ content }: { content?: SiteContent }) {
         id="manifesto"
         ref={manifestoRef}
         data-header-theme="light"
-        className="relative h-[600vh] bg-[#f5f5f0] text-[#0f0f11]"
+        className="relative h-[440vh] sm:h-[600vh] bg-[#f5f5f0] text-[#0f0f11]"
       >
         <div className="sticky top-0 h-[100svh] flex items-center overflow-hidden">
           <div
@@ -395,7 +398,7 @@ export function HomeClient({ content }: { content?: SiteContent }) {
                   style={{
                     color: `rgb(${r}, ${g}, ${b})`,
                     textShadow:
-                      glint > 0.25
+                      glint > 0.25 && viewportW >= 640
                         ? `0 0 ${Math.round(glint * 28)}px rgba(212, 43, 28, ${(glint * 0.45).toFixed(2)})`
                         : 'none',
                     transform: `translate3d(0, ${waveY.toFixed(1)}px, 0) rotate(${tiltZ.toFixed(
@@ -467,7 +470,7 @@ export function HomeClient({ content }: { content?: SiteContent }) {
       {/* =================================================================== */}
       {/* 04 — REAL 3D CAD HARDWARE (Slow 760vh ioPakan V3 & Nodus V4)        */}
       {/* =================================================================== */}
-      <section id="hardware" ref={hardwareRef} className="relative h-[760vh] bg-[#0a0a0c] text-[#f5f5f0]">
+      <section id="hardware" ref={hardwareRef} className="relative h-[580vh] sm:h-[760vh] bg-[#0a0a0c] text-[#f5f5f0]">
         <div className="sticky top-0 h-[100svh] overflow-hidden flex items-center justify-center">
           <div
             className="pointer-events-none absolute inset-0"
@@ -516,7 +519,7 @@ export function HomeClient({ content }: { content?: SiteContent }) {
       {/* =================================================================== */}
       {/* 05 — BRIDGE (Slow 520vh 2-Box Collision -> "the two.")              */}
       {/* =================================================================== */}
-      <section id="bridge" ref={bridgeRef} className="relative h-[520vh] bg-[#0a0a0c] text-[#f5f5f0]">
+      <section id="bridge" ref={bridgeRef} className="relative h-[400vh] sm:h-[520vh] bg-[#0a0a0c] text-[#f5f5f0]">
         <div className="sticky top-0 h-[100svh] overflow-hidden flex items-center justify-center stage-frame">
           <div className="relative w-full h-full rounded-[22px] overflow-hidden bg-[#0a0a0c] flex items-center justify-center">
             {/* Beat 1: "Today," — flawless hollow white outline via SVG silhouette filter (zero internal strokes!) */}
@@ -554,7 +557,7 @@ export function HomeClient({ content }: { content?: SiteContent }) {
                   }}
                 >
                   <span
-                    className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-white/75"
+                    className="text-[10px] sm:text-sm font-semibold uppercase tracking-[0.14em] sm:tracking-[0.22em] text-white/75"
                     style={{ opacity: 1 - impactExpandT * 1.4 }}
                   >
                     Hardware
@@ -575,7 +578,7 @@ export function HomeClient({ content }: { content?: SiteContent }) {
                   }}
                 >
                   <span
-                    className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-white/75"
+                    className="text-[10px] sm:text-sm font-semibold uppercase tracking-[0.14em] sm:tracking-[0.22em] text-white/75"
                     style={{ opacity: 1 - impactExpandT * 1.4 }}
                   >
                     Software
@@ -638,22 +641,22 @@ export function HomeClient({ content }: { content?: SiteContent }) {
       {/* =================================================================== */}
       {/* 06 — TECH STACK (Larger Cards, Big Centered Icons, Slower Scroll)   */}
       {/* =================================================================== */}
-      <section id="toolkit" ref={toolkitRef} className="relative h-[520vh] bg-[#0a0a0c] text-[#f5f5f0]">
-        <div className="sticky top-0 h-[100svh] flex flex-col justify-between px-6 sm:px-12 lg:px-20 pt-14 sm:pt-16 pb-12 overflow-hidden">
+      <section id="toolkit" ref={toolkitRef} className="relative h-[400vh] sm:h-[520vh] bg-[#0a0a0c] text-[#f5f5f0]">
+        <div className="sticky top-0 h-[100svh] flex flex-col justify-between px-5 sm:px-12 lg:px-20 pt-20 sm:pt-16 pb-10 sm:pb-12 overflow-hidden">
           <div className="pointer-events-none absolute inset-0 grain-overlay opacity-20" />
 
           {/* Header & Active Discipline */}
           <div className="relative z-10 max-w-[1320px] w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <h2 className="font-extrabold tracking-[-0.05em] leading-[0.88] text-[clamp(2.8rem,7vw,6.2rem)]">
+              <h2 className="font-extrabold tracking-[-0.05em] leading-[0.88] text-[clamp(2.5rem,7vw,6.2rem)]">
                 Tech Stack
               </h2>
-              <p className="mt-2.5 text-base sm:text-xl font-medium text-white/60">
+              <p className="mt-2 sm:mt-2.5 text-sm sm:text-xl font-medium text-white/60">
                 {activeStack.label}
               </p>
             </div>
 
-            <div className="flex items-center gap-5 text-xs font-semibold tracking-[0.06em]">
+            <div className="flex items-center gap-4 sm:gap-5 text-xs font-semibold tracking-[0.06em]">
               {toolkitGroups.map((g, i) => (
                 <span
                   key={g.id}
@@ -669,24 +672,25 @@ export function HomeClient({ content }: { content?: SiteContent }) {
 
           {/* Large Curved Playing-Card Fan Deck with Big Centered SVG Brand Icons */}
           <div className="relative z-10 flex-1 w-full max-w-[1360px] mx-auto flex items-center justify-center">
-            <div className="relative w-full h-[360px] sm:h-[420px] flex items-center justify-center">
+            <div className="relative w-full h-[280px] sm:h-[420px] flex items-center justify-center">
               {activeStack.cards.map((card, i) => {
                 const n = activeStack.cards.length;
                 const offset = i - (n - 1) / 2;
-                // Slower, dramatic staggered rise and sweep-out across the 520vh scroll
+                // Slower, dramatic staggered rise and sweep-out across the scroll
                 const enter = easeOutCubic((stackLocalP - i * 0.055) * 2.4);
                 const exit = activeStackIdx < stackCount - 1 ? easeInOutCubic((stackLocalP - 0.8) / 0.2) : 0;
 
-                const spreadX = offset * (viewportW < 640 ? 64 : viewportW < 1024 ? 132 : 196);
-                const fanAngle = offset * (viewportW < 640 ? 5.5 : 6.8) * enter;
-                const arcDrop = offset * offset * (viewportW < 640 ? 5 : 8) - 38;
-                const yPos = arcDrop + (1 - enter) * 210 - exit * 160;
+                const mobileStep = Math.min(46, Math.max(30, (viewportW - 156) / Math.max(1, n - 1)));
+                const spreadX = offset * (viewportW < 640 ? mobileStep : viewportW < 1024 ? 132 : 196);
+                const fanAngle = offset * (viewportW < 640 ? 4.8 : 6.8) * enter;
+                const arcDrop = offset * offset * (viewportW < 640 ? 3.5 : 8) - (viewportW < 640 ? 18 : 38);
+                const yPos = arcDrop + (1 - enter) * (viewportW < 640 ? 150 : 210) - exit * 150;
                 const cardOpacity = clamp01(enter * 1.35) * (1 - exit);
 
                 return (
                   <div
                     key={`${activeStack.id}-${card.name}`}
-                    className="group absolute w-[195px] sm:w-[235px] lg:w-[260px] h-[270px] sm:h-[325px] lg:h-[345px] rounded-3xl bg-[#131318]/95 backdrop-blur-xl border border-white/14 p-6 flex flex-col justify-between overflow-hidden shadow-[0_28px_70px_rgba(0,0,0,0.62)] hover:border-white/35 hover:z-50 transition-[border-color] duration-300 will-change-transform"
+                    className="group absolute w-[144px] sm:w-[235px] lg:w-[260px] h-[208px] sm:h-[325px] lg:h-[345px] rounded-2xl sm:rounded-3xl bg-[#131318]/95 sm:backdrop-blur-xl border border-white/14 p-3.5 sm:p-6 flex flex-col justify-between overflow-hidden shadow-[0_18px_40px_rgba(0,0,0,0.55)] sm:shadow-[0_28px_70px_rgba(0,0,0,0.62)] hover:border-white/35 hover:z-50 transition-[border-color] duration-300 will-change-transform"
                     style={{
                       opacity: cardOpacity,
                       zIndex: 20 + i,
@@ -699,17 +703,17 @@ export function HomeClient({ content }: { content?: SiteContent }) {
                   >
                     {/* Per-brand luminous radial glow */}
                     <div
-                      className="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 w-52 h-40 rounded-full blur-3xl opacity-35 group-hover:opacity-65 transition-opacity"
+                      className="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 w-32 sm:w-52 h-28 sm:h-40 rounded-full blur-2xl sm:blur-3xl opacity-35 group-hover:opacity-65 transition-opacity"
                       style={{ backgroundColor: card.glow }}
                     />
 
                     {/* Subtle top category pill */}
-                    <div className="relative z-10 flex items-center justify-between">
-                      <span className="text-[11px] font-semibold text-white/50">
+                    <div className="relative z-10 flex items-center justify-between gap-1">
+                      <span className="text-[9px] sm:text-[11px] font-semibold text-white/50 truncate">
                         {card.tag}
                       </span>
                       <span
-                        className="h-2 w-2 rounded-full"
+                        className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full shrink-0"
                         style={{ backgroundColor: card.glow }}
                       />
                     </div>
@@ -719,14 +723,14 @@ export function HomeClient({ content }: { content?: SiteContent }) {
                       className="relative z-10 my-auto flex items-center justify-center"
                       style={{ color: card.glow === '#ffffff' ? '#f5f5f0' : card.glow }}
                     >
-                      <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                        <TechIcon name={card.name} className="w-14 h-14 sm:w-16 sm:h-16" />
+                      <div className="w-16 h-16 sm:w-28 sm:h-28 rounded-xl sm:rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                        <TechIcon name={card.name} className="w-9 h-9 sm:w-16 sm:h-16" />
                       </div>
                     </div>
 
                     {/* Clean Bottom Title */}
                     <div className="relative z-10 text-center">
-                      <div className="font-extrabold text-lg sm:text-xl tracking-[-0.03em] text-[#f5f5f0]">
+                      <div className="font-extrabold text-sm sm:text-xl tracking-[-0.03em] text-[#f5f5f0] leading-tight">
                         {card.name}
                       </div>
                     </div>
@@ -889,13 +893,13 @@ export function HomeClient({ content }: { content?: SiteContent }) {
             <div className="pointer-events-none absolute inset-0 grain-overlay opacity-40 mix-blend-overlay" />
 
             <div
-              className="relative z-10 max-w-[1320px] w-full mx-auto flex flex-col justify-between h-full p-8 sm:p-14 lg:p-16"
+              className="relative z-10 max-w-[1320px] w-full mx-auto flex flex-col justify-between h-full p-6 sm:p-14 lg:p-16"
               style={{
                 pointerEvents: bloomT > 0.75 ? 'auto' : 'none',
               }}
             >
               <div
-                className="flex items-center justify-between gap-4 pt-10 sm:pt-6 transition-none"
+                className="flex items-center justify-between gap-4 pt-12 sm:pt-6 transition-none"
                 style={{
                   opacity: ctaHeaderOp,
                   transform: `translate3d(0, ${((1 - ctaHeaderOp) * -18).toFixed(1)}px, 0)`,
@@ -913,16 +917,16 @@ export function HomeClient({ content }: { content?: SiteContent }) {
               <div className="my-auto py-6 space-y-6 overflow-hidden">
                 <Link
                   href="/about"
-                  className="group inline-flex flex-nowrap items-center gap-3 sm:gap-5"
+                  className="group inline-flex flex-nowrap items-center gap-2.5 sm:gap-5"
                   style={{
                     opacity: ctaTitleT,
                     transform: `translate3d(0, ${((1 - ctaTitleT) * 58).toFixed(1)}px, 0)`,
                   }}
                 >
-                  <span className="font-extrabold tracking-[-0.05em] leading-[0.92] text-[clamp(2rem,6.2vw,6rem)] whitespace-nowrap group-hover:opacity-90 transition-opacity">
+                  <span className="font-extrabold tracking-[-0.05em] leading-[0.92] text-[clamp(1.6rem,6.2vw,6rem)] whitespace-nowrap group-hover:opacity-90 transition-opacity">
                     {homeCopy.ctaTitle}
                   </span>
-                  <ArrowUpRight className="cta-arrow-spin w-9 h-9 sm:w-16 sm:h-16 stroke-[2.2] shrink-0" />
+                  <ArrowUpRight className="cta-arrow-spin w-7 h-7 sm:w-16 sm:h-16 stroke-[2.2] shrink-0" />
                 </Link>
 
                 <div

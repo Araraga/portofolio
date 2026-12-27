@@ -140,18 +140,22 @@ export function HardwareScrollStage3D({ progressRef }: HardwareScrollStage3DProp
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
+    const isMobile = width < 768;
+    const aspect = width / height;
+    const getCameraZ = (asp: number) =>
+      asp < 0.85 ? Math.min(11.2, 7.6 + (0.85 - asp) * 6.8) : 7.6;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, width / height, 0.05, 100);
-    camera.position.set(0, 0.15, 7.6);
+    const camera = new THREE.PerspectiveCamera(32, aspect, 0.05, 100);
+    camera.position.set(0, 0.15, getCameraZ(aspect));
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: !isMobile,
       alpha: true,
       powerPreference: 'high-performance',
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 1.8));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.26;
     container.appendChild(renderer.domElement);
@@ -214,9 +218,12 @@ export function HardwareScrollStage3D({ progressRef }: HardwareScrollStage3DProp
       if (!container) return;
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
-      camera.aspect = w / h;
+      const asp = w / h;
+      camera.aspect = asp;
+      camera.position.z = getCameraZ(asp);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, w < 768 ? 1.25 : 1.8));
     };
     window.addEventListener('resize', onResize);
 
@@ -226,6 +233,7 @@ export function HardwareScrollStage3D({ progressRef }: HardwareScrollStage3DProp
     let ioIdleYaw = 0;
     let nodusIdleYaw = 0;
     let rafId = 0;
+    let isVisible = true;
 
     // Reusable vector for lens-target in local model space
     const lensTargetLocal = new THREE.Vector3();
@@ -301,6 +309,10 @@ export function HardwareScrollStage3D({ progressRef }: HardwareScrollStage3DProp
     };
 
     const animate = () => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
       const dt = Math.min(clock.getDelta(), 0.05);
       elapsed += dt;
       smoothP += (progressRef.current - smoothP) * 0.055;
@@ -347,10 +359,23 @@ export function HardwareScrollStage3D({ progressRef }: HardwareScrollStage3DProp
       rafId = requestAnimationFrame(animate);
     };
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        isVisible = visible;
+        if (visible && !rafId) {
+          clock.getDelta();
+          rafId = requestAnimationFrame(animate);
+        }
+      },
+      { rootMargin: '250px 0px', threshold: 0.01 }
+    );
+    observer.observe(container);
     rafId = requestAnimationFrame(animate);
 
     return () => {
       disposed = true;
+      observer.disconnect();
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', onResize);
       draco.dispose();
