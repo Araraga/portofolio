@@ -75,9 +75,6 @@ export function ProjectsGlassShowcase({
 
   const mouseParallaxTarget = useRef({ x: 0, y: 0 });
   const mouseParallaxCurrent = useRef({ x: 0, y: 0 });
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const cursorTarget = useRef({ x: -100, y: -100, visible: false });
-  const cursorCurrent = useRef({ x: -100, y: -100 });
 
   const touchStartY = useRef<number | null>(null);
   const touchStartX = useRef<number | null>(null);
@@ -127,15 +124,6 @@ export function ProjectsGlassShowcase({
         const px = mouseParallaxCurrent.current.x;
         const py = mouseParallaxCurrent.current.y;
         stageRef.current.style.transform = `rotateX(${py.toFixed(3)}deg) rotateY(${px.toFixed(3)}deg)`;
-      }
-
-      if (cursorRef.current) {
-        cursorCurrent.current.x += (cursorTarget.current.x - cursorCurrent.current.x) * 0.35;
-        cursorCurrent.current.y += (cursorTarget.current.y - cursorCurrent.current.y) * 0.35;
-        cursorRef.current.style.transform = `translate3d(${(cursorCurrent.current.x - 5).toFixed(
-          2
-        )}px, ${(cursorCurrent.current.y - 5).toFixed(2)}px, 0)`;
-        cursorRef.current.style.opacity = cursorTarget.current.visible ? '1' : '0';
       }
 
       const vw = window.innerWidth;
@@ -381,10 +369,6 @@ export function ProjectsGlassShowcase({
       key="projects-stack-view"
       ref={containerRef}
       onMouseMove={(e) => {
-        if (!cursorTarget.current.visible) {
-          cursorCurrent.current = { x: e.clientX, y: e.clientY };
-        }
-        cursorTarget.current = { x: e.clientX, y: e.clientY, visible: true };
         const nx = (e.clientX / window.innerWidth - 0.5) * 2;
         const ny = (e.clientY / window.innerHeight - 0.5) * 2;
         mouseParallaxTarget.current = { x: nx * 2.4, y: -ny * 1.8 };
@@ -393,7 +377,6 @@ export function ProjectsGlassShowcase({
         hoveredSlotRef.current = null;
         setHoveredProjectIdx(null);
         mouseParallaxTarget.current = { x: 0, y: 0 };
-        cursorTarget.current.visible = false;
       }}
       onTouchStart={(e) => {
         if (e.touches.length === 1) {
@@ -413,7 +396,7 @@ export function ProjectsGlassShowcase({
         touchStartY.current = null;
         touchStartX.current = null;
       }}
-      className="relative h-screen w-screen overflow-hidden select-none cursor-none"
+      className="relative h-screen w-screen overflow-hidden select-none"
       style={{
         background:
           'radial-gradient(circle at 52% 46%, #faf9f5 0%, #f4f2ec 54%, #e8e5dc 100%)',
@@ -421,13 +404,6 @@ export function ProjectsGlassShowcase({
         perspectiveOrigin: '48% 52%',
       }}
     >
-      {/* Custom small obsidian dot cursor */}
-      <div
-        ref={cursorRef}
-        className="pointer-events-none fixed top-0 left-0 z-[9999] h-2.5 w-2.5 rounded-full bg-[#111214] opacity-0 transition-opacity duration-150"
-        style={{ willChange: 'transform, opacity' }}
-      />
-
       {/* 3D Diagonal Frosted-Glass Stage */}
       <div
         ref={stageRef}
@@ -476,7 +452,7 @@ export function ProjectsGlassShowcase({
                   router.push(`/projects/${project.slug}`);
                 }
               }}
-              className="absolute cursor-none group"
+              className="absolute cursor-pointer group"
               style={{
                 width: 'clamp(310px, 46vw, 760px)',
                 aspectRatio: '16 / 9',
